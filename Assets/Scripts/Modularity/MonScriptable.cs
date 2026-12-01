@@ -2,17 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MonScriptable : MonoBehaviour
+[CreateAssetMenu(fileName ="MonScriptable",menuName ="Mon")]
+public class MonScriptable : ScriptableObject
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public Sprite sprite;
+    public MonBehavior monBehavior; 
 }

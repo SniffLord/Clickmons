@@ -7,7 +7,6 @@ public class MonController : MonoBehaviour
     [Header("MonConfig")]
     [SerializeField] private float moveSpeed;
     [SerializeField] private float cooldownRemaining;
-    [SerializeField] private string monBehavior;
 
     [Header("Objects")]
     [SerializeField] private GameObject root;

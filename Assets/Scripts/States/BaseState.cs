@@ -2,17 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BaseState : MonoBehaviour
+public abstract class BaseState
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    protected MonController monController;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public abstract void Enter(MonBehavior monBehavior);
+    public abstract void Loop(MonBehavior monBehavior);
+    public abstract void Exit(MonBehavior monBehavior);
 }

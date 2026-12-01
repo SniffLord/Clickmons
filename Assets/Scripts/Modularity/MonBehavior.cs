@@ -3,12 +3,27 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
+[RequireComponent(typeof(MonController))]
 public class MonBehavior : MonoBehaviour
 {
+    [SerializeField] private BaseState currentState;
+
+    public IdleState IdleState = new IdleState();
+    public WanderState WanderState = new WanderState();
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        currentState = IdleState;
+        currentState.Enter(this);
+    }
+    public void Change(BaseState state)
+    {
+        currentState.Exit(this);
+
+        currentState = state;
+
+        state.Enter(this);
     }
 
     // Update is called once per frame
