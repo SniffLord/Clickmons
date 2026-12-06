@@ -22,8 +22,14 @@ public class MonBehavior : MonoBehaviour
         currentState.Exit(this);
 
         currentState = state;
-
         state.Enter(this);
+    }
+
+    public void RunCoroutine(IEnumerator routine)
+    {
+        //Executes coroutines for states;
+
+        StartCoroutine(routine);
     }
 
     // Update is called once per frame

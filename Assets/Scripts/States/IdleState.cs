@@ -11,7 +11,8 @@ public class IdleState : BaseState
     public override void Enter(MonBehavior monBehavior)
     {
         Debug.Log("am idle");
-        monBehavior.Change(monBehavior.WanderState);
+        monBehavior.RunCoroutine(Idle(monBehavior));
+
     }
     public override void Exit(MonBehavior monBehavior)
     {
@@ -20,6 +21,7 @@ public class IdleState : BaseState
     IEnumerator Idle(MonBehavior monBehavior)
     {
         yield return new WaitForSeconds(1f);
+        monBehavior.Change(monBehavior.WanderState);
 
     }
 }
