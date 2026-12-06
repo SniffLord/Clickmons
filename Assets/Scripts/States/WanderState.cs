@@ -25,7 +25,7 @@ public class WanderState : BaseState
         Transform monTransform = monBehavior.transform;
         Vector2 targetPos = new Vector2 (Random.Range(-6,6), Random.Range(-4, 4));
 
-        yield return monTransform.DOMove(targetPos,Vector2.Distance(monTransform.position,targetPos)/4);
+        yield return monTransform.DOMove(targetPos,Vector2.Distance(monTransform.position,targetPos)/8);
         monBehavior.Change(monBehavior.IdleState);
     }
 }

@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MonController : MonoBehaviour
+[RequireComponent(typeof(Collider2D))]
+public class MonController : MonoBehaviour, IClickable
 {
     [Header("MonConfig")]
     [SerializeField] private float moveSpeed;
@@ -21,4 +23,12 @@ public class MonController : MonoBehaviour
     {
         
     }
+
+    private void OnMouseDown()
+    {
+        ClickAction();
+    }
+
+    public void ClickAction() { }
+
 }

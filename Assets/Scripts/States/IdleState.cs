@@ -20,7 +20,7 @@ public class IdleState : BaseState
     }
     IEnumerator Idle(MonBehavior monBehavior)
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(2f);
         monBehavior.Change(monBehavior.WanderState);
 
     }
