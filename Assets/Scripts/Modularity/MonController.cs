@@ -13,9 +13,16 @@ public class MonController : MonoBehaviour, IClickable
     [Header("Objects")]
     [SerializeField] private GameObject root;
     [SerializeField] private GameObject sprite;
+    [SerializeField] private GameObject particle;
+
+    private ParticleSystem emitter;
+    private SpriteRenderer spriteRenderer;
     void Start()
     {
-        
+        sprite = gameObject.transform.GetChild(0).gameObject;
+
+        emitter = particle.GetComponent<ParticleSystem>();
+        spriteRenderer = sprite.GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -26,9 +33,13 @@ public class MonController : MonoBehaviour, IClickable
 
     private void OnMouseDown()
     {
+        Debug.Log("clicked");
         ClickAction();
     }
 
-    public void ClickAction() { }
+    public void ClickAction() {
+
+        emitter.Play();
+    }
 
 }
