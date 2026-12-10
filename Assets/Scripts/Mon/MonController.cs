@@ -7,9 +7,10 @@ using UnityEngine;
 public class MonController : MonoBehaviour, IClickable
 {
     [Header("MonConfig")]
-    [SerializeField] private float cooldownRemaining;
+    [SerializeField] private float abillityCooldown;
     [SerializeField] private float clickCooldown;
-    [SerializeField] private float baseClickCooldown;
+    [SerializeField] private float initialAbillityCooldown;
+    [SerializeField] private float initialClickCooldown;
 
     [Header("Objects")]
     [SerializeField] private GameObject root;
@@ -27,6 +28,7 @@ public class MonController : MonoBehaviour, IClickable
     void Update()
     {
         clickCooldown -= Time.deltaTime;
+        abillityCooldown -= Time.deltaTime;
     }
 
     private void OnMouseDown()
@@ -38,7 +40,7 @@ public class MonController : MonoBehaviour, IClickable
     public void ClickAction() {
         if (clickCooldown < 0f){
 
-            clickCooldown = baseClickCooldown;
+            clickCooldown = initialClickCooldown;
             CurrencyManager.instance.AddCurrency(1);
             emitter.Play();
         }

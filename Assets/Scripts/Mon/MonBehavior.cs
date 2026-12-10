@@ -11,6 +11,7 @@ public class MonBehavior : MonoBehaviour
 
     public IdleState IdleState;
     public WanderState WanderState;
+    public AbillityState AbillityState;
 
     // Start is called before the first frame update
     void Start()
