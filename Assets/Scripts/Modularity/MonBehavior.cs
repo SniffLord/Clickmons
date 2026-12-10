@@ -8,8 +8,8 @@ public class MonBehavior : MonoBehaviour
 {
     [SerializeField] private BaseState currentState;
 
-    public IdleState IdleState = new IdleState();
-    public WanderState WanderState = new WanderState();
+    public IdleState IdleState;
+    public WanderState WanderState;
 
     // Start is called before the first frame update
     void Start()

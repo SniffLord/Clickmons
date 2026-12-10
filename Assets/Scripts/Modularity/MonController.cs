@@ -10,6 +10,7 @@ public class MonController : MonoBehaviour, IClickable
     [SerializeField] private float moveSpeed;
     [SerializeField] private float cooldownRemaining;
     [SerializeField] private float clickCooldown;
+    [SerializeField] private float baseClickCooldown;
 
     [Header("Objects")]
     [SerializeField] private GameObject root;
@@ -41,7 +42,8 @@ public class MonController : MonoBehaviour, IClickable
     public void ClickAction() {
         if (clickCooldown < 0f){
 
-            clickCooldown = 5f;
+            clickCooldown = baseClickCooldown;
+            CurrencyManager.instance.AddCurrency(1);
             emitter.Play();
         }
         //else { Reject}

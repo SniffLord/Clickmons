@@ -2,25 +2,31 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class IdleState : BaseState
+[CreateAssetMenu(fileName = "WanderState", menuName = "Clickmon/IdleState")]
+
+public class IdleState : ScriptableObject, BaseState
 {
-    public override void Loop(MonBehavior monBehavior)
+    [SerializeField] private float minIdleTime;
+    [SerializeField] private float maxIdleTime;
+    
+    public MonController monController { get; set; }
+
+    public void Loop(MonBehavior monBehavior)
     {
         
     }
-    public override void Enter(MonBehavior monBehavior)
+    public void Enter(MonBehavior monBehavior)
     {
-        Debug.Log("am idle");
         monBehavior.RunCoroutine(Idle(monBehavior));
 
     }
-    public override void Exit(MonBehavior monBehavior)
+    public void Exit(MonBehavior monBehavior)
     {
             
     }
     IEnumerator Idle(MonBehavior monBehavior)
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(Random.Range(minIdleTime,maxIdleTime));
         monBehavior.Change(monBehavior.WanderState);
 
     }

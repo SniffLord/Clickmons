@@ -6,5 +6,5 @@ using UnityEngine;
 public class MonScriptable : ScriptableObject
 {
     public Sprite sprite;
-    public MonBehavior monBehavior; 
+    public BaseState state;
 }

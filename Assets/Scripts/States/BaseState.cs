@@ -1,10 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class BaseState
+public interface BaseState
 {
-    protected MonController monController;
+     MonController monController { get; set; }
 
     public abstract void Enter(MonBehavior monBehavior);
     public abstract void Loop(MonBehavior monBehavior);
