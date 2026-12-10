@@ -9,6 +9,7 @@ public class MonController : MonoBehaviour, IClickable
     [Header("MonConfig")]
     [SerializeField] private float moveSpeed;
     [SerializeField] private float cooldownRemaining;
+    [SerializeField] private float clickCooldown;
 
     [Header("Objects")]
     [SerializeField] private GameObject root;
@@ -28,7 +29,7 @@ public class MonController : MonoBehaviour, IClickable
     // Update is called once per frame
     void Update()
     {
-        
+        clickCooldown -= Time.deltaTime;
     }
 
     private void OnMouseDown()
@@ -38,8 +39,13 @@ public class MonController : MonoBehaviour, IClickable
     }
 
     public void ClickAction() {
+        if (clickCooldown < 0f){
 
-        emitter.Play();
+            clickCooldown = 5f;
+            emitter.Play();
+        }
+        //else { Reject}
+        
     }
 
 }
