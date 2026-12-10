@@ -7,7 +7,7 @@ public interface BaseState
 {
      MonController monController { get; set; }
 
-    public abstract void Enter(MonBehavior monBehavior);
-    public abstract void Loop(MonBehavior monBehavior);
-    public abstract void Exit(MonBehavior monBehavior);
+    void Enter(MonBehavior monBehavior);
+    void Loop(MonBehavior monBehavior);
+    void Exit(MonBehavior monBehavior);
 }

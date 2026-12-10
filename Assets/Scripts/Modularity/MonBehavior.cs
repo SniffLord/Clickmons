@@ -7,6 +7,7 @@ using UnityEngine;
 public class MonBehavior : MonoBehaviour
 {
     [SerializeField] private BaseState currentState;
+    [SerializeField] private MonController monController;
 
     public IdleState IdleState;
     public WanderState WanderState;
@@ -14,6 +15,8 @@ public class MonBehavior : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        monController = GetComponent<MonController>();
+
         currentState = IdleState;
         currentState.Enter(this);
     }

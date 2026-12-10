@@ -14,13 +14,11 @@ public class WanderState : ScriptableObject, BaseState
         
     }
     public void Enter(MonBehavior monBehavior)
-    {
-        monBehavior.RunCoroutine(wander(monBehavior));
+    {        monBehavior.RunCoroutine(wander(monBehavior));
 
     }
     public void Exit(MonBehavior monBehavior)
     {
-            
     }
 
     IEnumerator wander(MonBehavior monBehavior){
@@ -28,13 +26,10 @@ public class WanderState : ScriptableObject, BaseState
         Transform monTransform = monBehavior.transform;
         Vector2 targetPos = new Vector2 (Random.Range(-6,6), Random.Range(-4, 4));
         float time = Vector2.Distance(monTransform.position, targetPos) / velocity;
-        //5 is speed
 
-
-        Debug.Log("Velocity : "+ Vector2.Distance(monTransform.position, targetPos) / time);
-
-        yield return monTransform.DOMove(targetPos,Vector2.Distance(monTransform.position,targetPos)/time);
+        yield return monTransform.DOMove(targetPos,time).WaitForCompletion();
 
         monBehavior.Change(monBehavior.IdleState);
+
     }
 }
