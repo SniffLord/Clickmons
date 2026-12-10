@@ -1,6 +1,35 @@
 {
-    "version": 0,
+    "version": 1,
     "name": "Controls",
-    "maps": [],
+    "maps": [
+        {
+            "name": "Gameplay",
+            "id": "73b181e2-3f5a-4cce-882e-a1cf8b1c2e5a",
+            "actions": [
+                {
+                    "name": "ToggleCurrencyCount",
+                    "type": "Button",
+                    "id": "e3e2a628-53d4-41d0-beb0-92c2ece64fce",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "73056fcd-1fd9-49a8-9a58-2546a3172431",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ToggleCurrencyCount",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
     "controlSchemes": []
 }

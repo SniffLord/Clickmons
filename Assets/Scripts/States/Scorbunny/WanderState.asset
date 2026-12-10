@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83d2b248aa89b214286ebdc4eb0eb9c2, type: 3}
   m_Name: WanderState
   m_EditorClassIdentifier: Assembly-CSharp::WanderState
-  velocity: 0
+  velocity: 1
