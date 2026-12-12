@@ -6,9 +6,10 @@ using UnityEngine;
 [RequireComponent(typeof(MonController))]
 public class MonBehavior : MonoBehaviour
 {
-    [SerializeField] private BaseState currentState;
+    
     [SerializeField] private MonController monController;
 
+    public BaseState currentState;
     public IdleState IdleState;
     public WanderState WanderState;
     public AbillityState AbillityState;

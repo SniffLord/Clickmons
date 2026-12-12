@@ -17,11 +17,14 @@ public class MonController : MonoBehaviour, IClickable
     [SerializeField] private GameObject sprite;
     [SerializeField] private GameObject particle;
 
-    private ParticleSystem emitter;    void Start()
+    private MonBehavior monBehavior;
+    private ParticleSystem emitter;
+    void Start()
     {
         sprite = gameObject.transform.GetChild(0).gameObject;
 
         emitter = particle.GetComponent<ParticleSystem>();
+        monBehavior = GetComponent<MonBehavior>();
     }
 
     // Update is called once per frame
@@ -29,11 +32,18 @@ public class MonController : MonoBehaviour, IClickable
     {
         clickCooldown -= Time.deltaTime;
         abillityCooldown -= Time.deltaTime;
+
+        if (abillityCooldown < 0f) {
+            SFXManager.instance.playSFX(1);
+            abillityCooldown = initialAbillityCooldown;
+
+            monBehavior.Change(monBehavior.AbillityState);
+        
+        }
     }
 
     private void OnMouseDown()
     {
-        Debug.Log("clicked");
         ClickAction();
     }
 
@@ -42,9 +52,11 @@ public class MonController : MonoBehaviour, IClickable
 
             clickCooldown = initialClickCooldown;
             CurrencyManager.instance.AddCurrency(1);
+
+            SFXManager.instance.playSFX(0);
             emitter.Play();
         }
-        //else { Reject}
+        else { SFXManager.instance.playSFX(2); }
         
     }
 

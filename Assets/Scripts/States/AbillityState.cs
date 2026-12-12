@@ -16,7 +16,7 @@ public class AbillityState : ScriptableObject, BaseState
     }
     public void Enter(MonBehavior monBehavior)
     {        
-        //monBehavior.RunCoroutine(wander(monBehavior));
+        monBehavior.DOKill();
 
     }
     public void Exit(MonBehavior monBehavior)
