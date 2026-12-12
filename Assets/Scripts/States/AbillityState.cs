@@ -2,24 +2,20 @@ using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
-[CreateAssetMenu(fileName ="WanderState",menuName ="Clickmon/AbillityState")]
-public class AbillityState : ScriptableObject, BaseState
+[CreateAssetMenu(fileName ="AbillityState",menuName ="Clickmon/AbillityState")]
+public class AbillityState : BaseState
 {
-    [SerializeField] private float velocity;
-    [SerializeField] private IEnumerator abillity;
+    [SerializeField] private AbillityScriptable abillity;
  
-    public MonController monController { get; set; }
-
-    public void Loop(MonBehavior monBehavior)
+    public override void Loop(MonBehavior monBehavior)
     {
         
     }
-    public void Enter(MonBehavior monBehavior)
+    public override void Enter(MonBehavior monBehavior)
     {        
-        monBehavior.DOKill();
 
     }
-    public void Exit(MonBehavior monBehavior)
+    public override void Exit(MonBehavior monBehavior)
     {
     }
 

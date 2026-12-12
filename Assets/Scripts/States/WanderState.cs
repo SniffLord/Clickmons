@@ -3,21 +3,19 @@ using System.Collections;
 using UnityEngine;
 
 [CreateAssetMenu(fileName ="WanderState",menuName ="Clickmon/WanderState")]
-public class WanderState : ScriptableObject, BaseState
+public class WanderState : BaseState
 {
     [SerializeField] private float velocity;
- 
-    public MonController monController { get; set; }
 
-    public void Loop(MonBehavior monBehavior)
+    public override void Loop(MonBehavior monBehavior)
     {
         
     }
-    public void Enter(MonBehavior monBehavior)
+    public override void Enter(MonBehavior monBehavior)
     {        monBehavior.RunCoroutine(wander(monBehavior));
 
     }
-    public void Exit(MonBehavior monBehavior)
+    public override void Exit(MonBehavior monBehavior)
     {
     }
 
@@ -29,7 +27,7 @@ public class WanderState : ScriptableObject, BaseState
 
         yield return monTransform.DOMove(targetPos,time).WaitForCompletion();
 
-        monBehavior.Change(monBehavior.IdleState);
+        monBehavior.Change(nextState);
 
     }
 }

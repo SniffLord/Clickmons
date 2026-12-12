@@ -4,25 +4,22 @@ using UnityEngine;
 
 [CreateAssetMenu(fileName = "IdleState", menuName = "Clickmon/IdleState")]
 
-public class IdleState : ScriptableObject, BaseState
+public class IdleState : BaseState
 {
     [SerializeField] private float minIdleTime;
     [SerializeField] private float maxIdleTime;
-
-    [SerializeField] private BaseState ExitTo;
     
-    public MonController monController { get; set; }
 
-    public void Loop(MonBehavior monBehavior)
+    public override void Loop(MonBehavior monBehavior)
     {
         
     }
-    public void Enter(MonBehavior monBehavior)
+    public override void Enter(MonBehavior monBehavior)
     {
         monBehavior.RunCoroutine(Idle(monBehavior));
 
     }
-    public void Exit(MonBehavior monBehavior)
+    public override void Exit(MonBehavior monBehavior)
     {
             
     }
@@ -30,7 +27,7 @@ public class IdleState : ScriptableObject, BaseState
     {
         yield return new WaitForSeconds(Random.Range(minIdleTime,maxIdleTime));
 
-        monBehavior.Change(monBehavior.WanderState);
+        monBehavior.Change(nextState);
 
     }
 }

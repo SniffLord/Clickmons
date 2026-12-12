@@ -7,9 +7,7 @@ using UnityEngine;
 public class MonController : MonoBehaviour, IClickable
 {
     [Header("MonConfig")]
-    [SerializeField] private float abillityCooldown;
     [SerializeField] private float clickCooldown;
-    [SerializeField] private float initialAbillityCooldown;
     [SerializeField] private float initialClickCooldown;
 
     [Header("Objects")]
@@ -31,15 +29,7 @@ public class MonController : MonoBehaviour, IClickable
     void Update()
     {
         clickCooldown -= Time.deltaTime;
-        abillityCooldown -= Time.deltaTime;
 
-        if (abillityCooldown < 0f) {
-            SFXManager.instance.playSFX(1);
-            abillityCooldown = initialAbillityCooldown;
-
-            monBehavior.Change(monBehavior.AbillityState);
-        
-        }
     }
 
     private void OnMouseDown()
@@ -59,5 +49,4 @@ public class MonController : MonoBehaviour, IClickable
         else { SFXManager.instance.playSFX(2); }
         
     }
-
 }

@@ -8,24 +8,21 @@ public class MonBehavior : MonoBehaviour
 {
     
     [SerializeField] private MonController monController;
+    [SerializeField] private BaseState currentState;
 
-    public BaseState currentState;
-    public IdleState IdleState;
-    public WanderState WanderState;
-    public AbillityState AbillityState;
+    public BaseState initialState;
 
     // Start is called before the first frame update
     void Start()
     {
         monController = GetComponent<MonController>();
 
-        currentState = IdleState;
+        currentState = initialState;
         currentState.Enter(this);
     }
     public void Change(BaseState state)
     {
         currentState.Exit(this);
-
         currentState = state;
         state.Enter(this);
     }
