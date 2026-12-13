@@ -9,7 +9,7 @@ public class MenuToggleManager : MonoBehaviour
     public struct MenuScriptable
     {
         public Sprite menuSprite;
-        public CanvasGroup menuObject;
+        public GameObject menuObject;
     }
 
     [SerializeField] private MenuScriptable[] menus;

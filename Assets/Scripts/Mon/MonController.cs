@@ -7,6 +7,7 @@ using UnityEngine;
 public class MonController : MonoBehaviour, IClickable
 {
     [Header("MonConfig")]
+    [SerializeField] private MonScriptable monScriptable;
     [SerializeField] private float clickCooldown;
     [SerializeField] private float initialClickCooldown;
 
@@ -17,12 +18,16 @@ public class MonController : MonoBehaviour, IClickable
 
     private MonBehavior monBehavior;
     private ParticleSystem emitter;
+    private SpriteRenderer sr;
     void Start()
     {
         sprite = gameObject.transform.GetChild(0).gameObject;
 
         emitter = particle.GetComponent<ParticleSystem>();
         monBehavior = GetComponent<MonBehavior>();
+
+        sr = sprite.GetComponent<SpriteRenderer>();
+        sr.sprite = monScriptable.sprite;
     }
 
     // Update is called once per frame
