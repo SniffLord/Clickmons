@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83d2b248aa89b214286ebdc4eb0eb9c2, type: 3}
   m_Name: WanderState
   m_EditorClassIdentifier: Assembly-CSharp::WanderState
+  nextState: {fileID: 11400000, guid: 8e76475f43247a54db4d9670d5c35cf1, type: 2}
   velocity: 1

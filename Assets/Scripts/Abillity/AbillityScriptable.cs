@@ -32,7 +32,7 @@ public class AbillityScriptable : ScriptableObject
         switch (abillityType)
         {
             case AbillityType.CurrencyGain:
-                CurrencyManager.instance.AddCurrency(currencyGained);
+                CurrencyManager.instance.AddMoney(currencyGained);
                 break;
 
             case AbillityType.CurrencyModify:

@@ -223,7 +223,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 4.1297274, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -486,6 +486,41 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 13.5, y: 10.5}
   m_EdgeRadius: 0
+--- !u!1 &705204660
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 705204661}
+  m_Layer: 5
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &705204661
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705204660}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1354169068}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &887159131
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,7 +547,7 @@ Transform:
   m_GameObject: {fileID: 887159131}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.21986, y: 0.32894, z: 0}
+  m_LocalPosition: {x: 0.25, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -564,9 +599,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 293c1486723dda745ba1484f39d73cbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  abillityCooldown: 5
   clickCooldown: 0
-  initialAbillityCooldown: 5
   initialClickCooldown: 1
   root: {fileID: 0}
   sprite: {fileID: 0}
@@ -647,9 +680,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonBehavior
   monController: {fileID: 0}
-  IdleState: {fileID: 11400000, guid: 8e76475f43247a54db4d9670d5c35cf1, type: 2}
-  WanderState: {fileID: 11400000, guid: 61ea4ff6343fbb549ad1c8e0625eff02, type: 2}
-  AbillityState: {fileID: 0}
+  currentState: {fileID: 0}
+  initialState: {fileID: 11400000, guid: 8e76475f43247a54db4d9670d5c35cf1, type: 2}
 --- !u!114 &991941956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -662,6 +694,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6071f79a89a47a0479dc21194f4b6f1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonAbillity
+  abillity: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
+  initialAbillityCooldown: 3
+  abillityCooldown: 0
 --- !u!1 &997742390
 GameObject:
   m_ObjectHideFlags: 0
@@ -691,8 +726,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aaa5b2250e37aa418b1b84ff7d4a791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
-  currency: 0
-  currencyText: {fileID: 333989364}
+  money: 0
+  moneyText: {fileID: 0}
+  mp: 0
   shakeModifier: 1.2
 --- !u!4 &997742392
 Transform:
@@ -890,7 +926,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.4
+      scalar: 0.35
       minScalar: 0.15
       maxCurve:
         serializedVersion: 2
@@ -1061,8 +1097,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.21
-      minScalar: 0.05
+      scalar: 0.18
+      minScalar: 0.1
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -1762,18 +1798,18 @@ ParticleSystem:
         - serializedVersion: 3
           time: 0
           value: 1
-          inSlope: -1
-          outSlope: -1
-          tangentMode: 34
+          inSlope: -2
+          outSlope: -2
+          tangentMode: 0
           weightedMode: 0
           inWeight: 0
           outWeight: 0
         - serializedVersion: 3
           time: 1
           value: 0
-          inSlope: -1
-          outSlope: -1
-          tangentMode: 34
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
           weightedMode: 0
           inWeight: 0
           outWeight: 0
@@ -2849,7 +2885,7 @@ ParticleSystem:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    inWorldSpace: 0
+    inWorldSpace: 1
   InheritVelocityModule:
     enabled: 0
     m_Mode: 1
@@ -5641,6 +5677,7 @@ RectTransform:
   m_Children:
   - {fileID: 887159132}
   - {fileID: 1572537198}
+  - {fileID: 705204661}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5961,6 +5998,7 @@ GameObject:
   - component: {fileID: 2067810387}
   - component: {fileID: 2067810389}
   - component: {fileID: 2067810388}
+  - component: {fileID: 2067810390}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -5982,10 +6020,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 887159132}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -2.8, y: 3.6}
-  m_SizeDelta: {x: 8, y: 1.5}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -4.7, y: 3.6}
+  m_SizeDelta: {x: 4.2, y: 1.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2067810388
 MonoBehaviour:
@@ -6025,6 +6063,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2067810386}
   m_CullTransparentMesh: 1
+--- !u!114 &2067810390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067810386}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 0.05, y: 0.05}
+  m_UseGraphicAlpha: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

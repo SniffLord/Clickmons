@@ -25,7 +25,7 @@ public class WanderState : BaseState
         Vector2 targetPos = new Vector2 (Random.Range(-6,6), Random.Range(-4, 4));
         float time = Vector2.Distance(monTransform.position, targetPos) / velocity;
 
-        yield return monTransform.DOMove(targetPos,time).WaitForCompletion();
+        yield return monTransform.DOMove(targetPos,time).SetEase(Ease.Linear).WaitForCompletion();
 
         monBehavior.Change(nextState);
 

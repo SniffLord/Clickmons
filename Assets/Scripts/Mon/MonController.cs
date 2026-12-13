@@ -41,7 +41,7 @@ public class MonController : MonoBehaviour, IClickable
         if (clickCooldown < 0f){
 
             clickCooldown = initialClickCooldown;
-            CurrencyManager.instance.AddCurrency(1);
+            CurrencyManager.instance.AddMoney(1);
 
             SFXManager.instance.playSFX(0);
             emitter.Play();

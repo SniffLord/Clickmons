@@ -6,29 +6,36 @@ public class CurrencyManager : MonoBehaviour
 {
     public static CurrencyManager instance;
 
-    [SerializeField] private float currency;
-    [SerializeField] private TextMeshProUGUI currencyText;
+    [Header("Money")]
+    [SerializeField] private float money;
+    [SerializeField] private TextMeshProUGUI moneyText;
+
+    [Header("Magic Powder")]
+    [SerializeField] private int mp;
+    //[SerializeField] private TextMeshProUGUI mpText;
+
     [SerializeField] private float shakeModifier;
 
     private Sequence clickSeq;
 
     private void Awake()
     {
-
-
         instance = this;
     }
     private void Update()
     {
-        currencyText.text = currency.ToString();
+        moneyText.text = money.ToString();
     }
 
-    public void AddCurrency(float ammount)
+    public void AddMoney(float ammount)
     {
-        currency += ammount;
+        money += ammount;
         clickSeq = DOTween.Sequence();
-        clickSeq.Append(currencyText.gameObject.transform.DOScaleY(shakeModifier, Random.Range(0.05f, 0.15f)))
-            .Append(currencyText.gameObject.transform.DOScaleY(1f, Random.Range(0.05f, 0.1f)));
-
+        clickSeq.Append(moneyText.gameObject.transform.DOScaleY(shakeModifier, Random.Range(0.05f, 0.15f)))
+            .Append(moneyText.gameObject.transform.DOScaleY(1f, Random.Range(0.05f, 0.1f)));
+    }
+    public void AddCandy(int ammount)
+    {
+        mp += ammount;
     }
 }

@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d0d99d407c80d24ca2312ab21a82a31, type: 3}
   m_Name: IdleState
   m_EditorClassIdentifier: Assembly-CSharp::IdleState
+  nextState: {fileID: 11400000, guid: 61ea4ff6343fbb549ad1c8e0625eff02, type: 2}
   minIdleTime: 0.5
   maxIdleTime: 0.98
