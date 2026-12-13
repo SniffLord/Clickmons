@@ -1,10 +1,8 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(Collider2D))]
-public class MonController : MonoBehaviour, IClickable
+public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
 {
     [Header("MonConfig")]
     [SerializeField] private MonScriptable monScriptable;
@@ -15,6 +13,12 @@ public class MonController : MonoBehaviour, IClickable
     [SerializeField] private GameObject root;
     [SerializeField] private GameObject sprite;
     [SerializeField] private GameObject particle;
+
+    [Header("Stats")]
+    public string nickname;
+    [SerializeField] private int currencyIncrementStat;
+    [SerializeField] private int currencyPerSecondStat;
+    [SerializeField] private float abillityCooldownStat;
 
     private MonBehavior monBehavior;
     private ParticleSystem emitter;
@@ -37,9 +41,11 @@ public class MonController : MonoBehaviour, IClickable
 
     }
 
-    private void OnMouseDown()
+    public void OnPointerClick(PointerEventData eventData)
     {
-        ClickAction();
+        if (eventData.button == PointerEventData.InputButton.Left) { ClickAction(); }
+        else if (eventData.button == PointerEventData.InputButton.Right) { UIManager.instance.openTab(UIManager.instance.monDataTab); }
+
     }
 
     public void ClickAction() {
@@ -49,6 +55,9 @@ public class MonController : MonoBehaviour, IClickable
             CurrencyManager.instance.AddMoney(1);
 
             SFXManager.instance.playSFX(0);
+
+            var shape = emitter.shape;
+            shape.texture = monScriptable.sprite.texture;
             emitter.Play();
         }
         else { SFXManager.instance.playSFX(2); }
