@@ -17,6 +17,8 @@ public class UIManager : MonoBehaviour
     public MonController selectedMon;
     public CanvasGroup monDataTab;
     public TMP_InputField monName;
+    public TextMeshProUGUI CI_statText;
+    public TextMeshProUGUI CPS_statText;
 
     private void Awake()
     {
@@ -25,10 +27,14 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
+        closeTab(monDataTab);
     }
 
     public void openTab(CanvasGroup cg)
     {
+        updateMonData();
+        MonsManager.instance.setMonCollisions(false);
+
         cg.interactable = true;
         cg.blocksRaycasts = true;
         cg.DOFade(1f, fadeTime);
@@ -36,6 +42,8 @@ public class UIManager : MonoBehaviour
 
     public void closeTab(CanvasGroup cg)
     {
+        MonsManager.instance.setMonCollisions(true);
+
         cg.DOFade(0f, fadeTime);
         cg.blocksRaycasts = false;
         cg.interactable = false;
@@ -45,8 +53,15 @@ public class UIManager : MonoBehaviour
     {
         if (selectedMon.nickname == "" || selectedMon.nickname == string.Empty) { monName.text = selectedMon.monScriptable.name; }
         else { monName.text = selectedMon.nickname; }
-    }
 
+        CI_statText.text = "$/Click : " + selectedMon.currencyIncrementStat;
+        CPS_statText.text = "$/Second : " + selectedMon.currencyPerSecondStat;
+    }
+    public void upgradeCurrencyIncrement()
+    {
+        selectedMon.currencyIncrementStat += 1;
+        updateMonData();
+    }
     public void updateNickname()
     {
         selectedMon.updateNickname(monName.text);

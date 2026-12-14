@@ -12,16 +12,27 @@ public class MonScriptable : ScriptableObject
         public AbillityScriptable abillity;
     }
 
-    [Serializable] public enum UpgradeEntry
+    [Serializable] public enum UpgradeType
     {
         currencyIncrement,
         currencyPerSecond,
         abillityCooldown,
-        aoeRange,
-        aoeLifetime,
-        aoeModifier
+        abillityCurrency
     }
+
+    [Serializable] public class UpgradeEntry
+    {
+        public UpgradeType type;
+        public float costScale;
+    }
+
     public Sprite sprite;
     [SerializeField] public AbillityEntry abillities;
     [SerializeField] public List<UpgradeEntry> upgradables;
+
+    [Header("Base Stats")]
+    public int baseCurrencyIncrement;
+    public int baseCurrencyPerSecond;
+    public float baseAbillityCooldown;
+
 }

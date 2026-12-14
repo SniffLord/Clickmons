@@ -16,28 +16,43 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
 
     [Header("Stats")]
     public string nickname;
-    [SerializeField] private int currencyIncrementStat;
-    [SerializeField] private int currencyPerSecondStat;
-    [SerializeField] private float abillityCooldownStat;
+    public bool hasAbillity;
+    public int currencyIncrementStat;
+    public int currencyPerSecondStat;
+    public float abillityCooldownStat;
+    
 
+    public Collider2D collision;
+    public SpriteRenderer sr;
+    private MonAbillity monAbillity;
     private MonBehavior monBehavior;
     private ParticleSystem emitter;
-    private SpriteRenderer sr;
+    private float cpsTick = 1f;
+
     void Start()
     {
         sprite = gameObject.transform.GetChild(0).gameObject;
 
         emitter = particle.GetComponent<ParticleSystem>();
         monBehavior = GetComponent<MonBehavior>();
+        monAbillity = GetComponent<MonAbillity>();
+        collision = GetComponent<Collider2D>();
 
         sr = sprite.GetComponent<SpriteRenderer>();
         sr.sprite = monScriptable.sprite;
+
+        currencyIncrementStat = monScriptable.baseCurrencyIncrement;
+
     }
 
     // Update is called once per frame
     void Update()
     {
         clickCooldown -= Time.deltaTime;
+        cpsTick -= Time.deltaTime;
+        monAbillity.enabled = hasAbillity;
+
+        if (cpsTick < 0) { cpsTick = 1f; }
 
     }
 
@@ -56,7 +71,7 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
         if (clickCooldown < 0f){
 
             clickCooldown = initialClickCooldown;
-            CurrencyManager.instance.AddMoney(1);
+            CurrencyManager.instance.AddMoney(currencyIncrementStat);
 
             SFXManager.instance.playSFX(0);
 

@@ -7,7 +7,7 @@ using UnityEngine;
 public class MonBehavior : MonoBehaviour
 {
     
-    [SerializeField] private MonController monController;
+    public MonController monController;
     [SerializeField] private BaseState currentState;
 
     public BaseState initialState;
