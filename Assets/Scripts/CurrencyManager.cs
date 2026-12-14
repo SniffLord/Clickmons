@@ -7,7 +7,7 @@ public class CurrencyManager : MonoBehaviour
     public static CurrencyManager instance;
 
     [Header("Money")]
-    [SerializeField] private float money;
+    [SerializeField] private int money;
     [SerializeField] private TextMeshProUGUI moneyText;
 
     [Header("Magic Powder")]
@@ -24,10 +24,10 @@ public class CurrencyManager : MonoBehaviour
     }
     private void Update()
     {
-        moneyText.text = money.ToString();
+        moneyText.text = moneyShortened(money);
     }
 
-    public void AddMoney(float ammount)
+    public void AddMoney(int ammount)
     {
         money += ammount;
         clickSeq = DOTween.Sequence();
@@ -37,5 +37,17 @@ public class CurrencyManager : MonoBehaviour
     public void AddCandy(int ammount)
     {
         mp += ammount;
+    }
+
+    public string moneyShortened(int ammount)
+    {
+        string shortened = string.Empty;
+
+        if (ammount > 1000000000) { shortened = Mathf.Ceil((ammount / 1000000000f) * 10f) / 10f + "b"; }
+        else if (ammount > 1000000) { shortened = Mathf.Ceil((ammount / 1000000f) * 10f) / 10f + "m"; }
+        else if (ammount > 1000) { shortened = Mathf.Ceil((ammount / 1000f)*10f)/10f + "k"; }
+        else { shortened = ammount.ToString(); }
+
+        return shortened;
     }
 }

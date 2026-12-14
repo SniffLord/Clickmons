@@ -52,7 +52,10 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
         cpsTick -= Time.deltaTime;
         monAbillity.enabled = hasAbillity;
 
-        if (cpsTick < 0) { cpsTick = 1f; }
+        if (cpsTick < 0) {
+            cpsTick = 1f;
+            if (currencyPerSecondStat > 0) { CurrencyManager.instance.AddMoney(currencyPerSecondStat); }
+        }
 
     }
 

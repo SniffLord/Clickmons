@@ -16,4 +16,11 @@ MonoBehaviour:
   abillities:
     weight: 1
     abillity: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
-  upgradables: 
+  upgradables:
+  - type: 0
+    costScale: 1.14
+  - type: 0
+    costScale: 0
+  baseCurrencyIncrement: 1
+  baseCurrencyPerSecond: 0
+  baseAbillityCooldown: 0

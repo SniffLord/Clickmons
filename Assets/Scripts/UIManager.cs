@@ -62,6 +62,11 @@ public class UIManager : MonoBehaviour
         selectedMon.currencyIncrementStat += 1;
         updateMonData();
     }
+    public void upgradeCurrencyPerSecond()
+    {
+        selectedMon.currencyPerSecondStat += 1;
+        updateMonData();
+    }
     public void updateNickname()
     {
         selectedMon.updateNickname(monName.text);

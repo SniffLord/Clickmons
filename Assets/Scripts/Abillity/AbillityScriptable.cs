@@ -22,7 +22,7 @@ public class AbillityScriptable : ScriptableObject
     public bool stopsAllTweens;
 
     [Header("Currency Gain Config")]
-    public float currencyGained;
+    public int currencyGained;
 
     [Header("Currency Modifier Config")]
     public float currencyModifier;
