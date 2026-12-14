@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
 {
     [Header("MonConfig")]
-    [SerializeField] private MonScriptable monScriptable;
+    public MonScriptable monScriptable;
     [SerializeField] private float clickCooldown;
     [SerializeField] private float initialClickCooldown;
 
@@ -44,7 +44,11 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left) { ClickAction(); }
-        else if (eventData.button == PointerEventData.InputButton.Right) { UIManager.instance.openTab(UIManager.instance.monDataTab); }
+        else if (eventData.button == PointerEventData.InputButton.Right){
+            UIManager.instance.selectedMon = this;
+            UIManager.instance.updateMonData();
+            UIManager.instance.openTab(UIManager.instance.monDataTab);
+        }
 
     }
 
@@ -62,5 +66,10 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
         }
         else { SFXManager.instance.playSFX(2); }
         
+    }
+
+    public void updateNickname(string nick)
+    {
+        nickname = nick;
     }
 }

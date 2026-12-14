@@ -1,5 +1,8 @@
 using UnityEngine;
 using DG.Tweening;
+using TMPro;
+using JetBrains.Annotations;
+using Unity.VisualScripting;
 
 public class UIManager : MonoBehaviour
 {
@@ -11,7 +14,9 @@ public class UIManager : MonoBehaviour
 
 
     [Header("Mon Data Tab")]
+    public MonController selectedMon;
     public CanvasGroup monDataTab;
+    public TMP_InputField monName;
 
     private void Awake()
     {
@@ -34,5 +39,16 @@ public class UIManager : MonoBehaviour
         cg.DOFade(0f, fadeTime);
         cg.blocksRaycasts = false;
         cg.interactable = false;
+    }
+
+    public void updateMonData()
+    {
+        if (selectedMon.nickname == "" || selectedMon.nickname == string.Empty) { monName.text = selectedMon.monScriptable.name; }
+        else { monName.text = selectedMon.nickname; }
+    }
+
+    public void updateNickname()
+    {
+        selectedMon.updateNickname(monName.text);
     }
 }

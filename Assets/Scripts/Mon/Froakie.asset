@@ -13,3 +13,7 @@ MonoBehaviour:
   m_Name: Froakie
   m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
   sprite: {fileID: 5491300434412557144, guid: dad6fe7551246744babef0332cfdf9de, type: 3}
+  abillities:
+    weight: 0
+    abillity: {fileID: 0}
+  upgradables: 0000000001000000
