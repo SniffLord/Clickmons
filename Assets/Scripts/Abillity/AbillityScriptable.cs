@@ -15,6 +15,7 @@ public class AbillityScriptable : ScriptableObject
 
     [SerializeField] private AbillityType abillityType;
     [SerializeField] public BaseState state;
+    public string abillityPowerDesc;
     //[SerializeField] private AbillityAnimation abillityAnim;
 
     [Header("Proc Settings")]

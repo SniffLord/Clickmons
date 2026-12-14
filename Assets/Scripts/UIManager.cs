@@ -3,6 +3,8 @@ using DG.Tweening;
 using TMPro;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
+using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class UIManager : MonoBehaviour
 {
@@ -19,6 +21,8 @@ public class UIManager : MonoBehaviour
     public TMP_InputField monName;
     public TextMeshProUGUI CI_statText;
     public TextMeshProUGUI CPS_statText;
+    public Button unlockAbillityButton;
+    public List<Button> abillityUpgradeButtons;
 
     private void Awake()
     {
@@ -51,11 +55,42 @@ public class UIManager : MonoBehaviour
 
     public void updateMonData()
     {
+        //Check for nickname
         if (selectedMon.nickname == "" || selectedMon.nickname == string.Empty) { monName.text = selectedMon.monScriptable.name; }
         else { monName.text = selectedMon.nickname; }
 
+        //Update stats after an upgrade
         CI_statText.text = "$/Click : " + selectedMon.currencyIncrementStat;
         CPS_statText.text = "$/Second : " + selectedMon.currencyPerSecondStat;
+
+        //Check if abillity is unlocked or not
+        if (selectedMon.hasAbillity)
+        {
+            unlockAbillityButton.gameObject.SetActive(false);
+            foreach(Button button in abillityUpgradeButtons)
+            {
+                button.gameObject.SetActive(true);
+            }
+        }
+        else
+        {
+            unlockAbillityButton.gameObject.SetActive(true);
+            foreach (Button button in abillityUpgradeButtons)
+            {
+                button.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    public void updateNickname()
+    {
+        selectedMon.updateNickname(monName.text);
+    }
+
+    public void unlockAbillity()
+    {
+        selectedMon.hasAbillity = true;
+        updateMonData();
     }
     public void upgradeCurrencyIncrement()
     {
@@ -66,9 +101,5 @@ public class UIManager : MonoBehaviour
     {
         selectedMon.currencyPerSecondStat += 1;
         updateMonData();
-    }
-    public void updateNickname()
-    {
-        selectedMon.updateNickname(monName.text);
     }
 }

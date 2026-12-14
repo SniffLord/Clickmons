@@ -19,8 +19,10 @@ MonoBehaviour:
   upgradables:
   - type: 0
     costScale: 1.14
-  - type: 0
+    upgradeScale: 0
+  - type: 1
     costScale: 0
+    upgradeScale: 0
   baseCurrencyIncrement: 1
   baseCurrencyPerSecond: 0
   baseAbillityCooldown: 0

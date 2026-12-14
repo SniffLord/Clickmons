@@ -24,6 +24,7 @@ public class MonScriptable : ScriptableObject
     {
         public UpgradeType type;
         public float costScale;
+        public float upgradeScale;
     }
 
     public Sprite sprite;

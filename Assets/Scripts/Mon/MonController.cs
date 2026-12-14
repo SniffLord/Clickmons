@@ -86,6 +86,7 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
         
     }
 
+
     public void updateNickname(string nick)
     {
         nickname = nick;
