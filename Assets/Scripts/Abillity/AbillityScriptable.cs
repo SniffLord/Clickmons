@@ -10,7 +10,7 @@ public class AbillityScriptable : ScriptableObject
     {
         CurrencyGain,
         CurrencyModify,
-        AreaOfEffect
+        HideAndSeek
     }
 
     [SerializeField] private AbillityType abillityType;
@@ -39,7 +39,7 @@ public class AbillityScriptable : ScriptableObject
             case AbillityType.CurrencyModify:
                 break;
 
-            case AbillityType.AreaOfEffect:
+            case AbillityType.HideAndSeek:
                 break;
 
 

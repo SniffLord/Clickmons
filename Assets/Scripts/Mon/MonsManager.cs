@@ -15,9 +15,9 @@ public class MonsManager : MonoBehaviour
 
     public void setMonCollisions(bool toggle)
     {
-        for (int i = 0; i < Mons.Count; i++)
+        foreach(MonController mon in Mons)
         {
-            Mons[i].collision.enabled = toggle;
+            mon.collision.enabled = toggle;
         }
     }
 }

@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbillityScriptable
   abillityType: 0
   state: {fileID: 0}
+  abillityPowerDesc: 
   isInstantlyTriggered: 1
-  stopsAllTweens: 0
-  currencyGained: 0
+  stopsAllTweens: 1
+  currencyGained: 3
   currencyModifier: 0

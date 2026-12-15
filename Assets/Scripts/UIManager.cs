@@ -31,7 +31,6 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        closeTab(monDataTab);
     }
 
     public void openTab(CanvasGroup cg)
