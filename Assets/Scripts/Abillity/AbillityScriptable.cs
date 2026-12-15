@@ -76,7 +76,6 @@ public class AbillityScriptable : ScriptableObject
 
         //Instantiate(particle, monBehavior.transform.position,monBehavior.transform.rotation);
         yield return monTransform.position = new Vector2(UnityEngine.Random.Range(-6, 6), UnityEngine.Random.Range(-4, 4));
-        yield return new WaitForSeconds(2f);
         yield return sprite.DOFade(1f, 1f);
         yield return null;    }
 }
