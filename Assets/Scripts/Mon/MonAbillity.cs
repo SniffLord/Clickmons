@@ -1,9 +1,10 @@
 using DG.Tweening;
+using System.Collections;
 using UnityEngine;
 
-public class MonAbillity : MonoBehaviour, IAbillity
+public class MonAbillity : MonoBehaviour
 {
-    [SerializeField] private AbillityScriptable abillity;
+    public AbillityScriptable abillityScriptable;
     [SerializeField] private float initialAbillityCooldown;
     [SerializeField] private float abillityCooldown;
 
@@ -21,16 +22,11 @@ public class MonAbillity : MonoBehaviour, IAbillity
 
         if (abillityCooldown < 0f)
         {
+            monBehavior.Change(abillityScriptable.state);
             SFXManager.instance.playSFX(1);
             abillityCooldown = initialAbillityCooldown;
-
-            //Kills all tween animations
-            if (abillity.stopsAllTweens) { monBehavior.DOKill(); }
-
-            abillity.Abillity();
 
         }
     }
 
-    public void AbillityAction() { }
 }

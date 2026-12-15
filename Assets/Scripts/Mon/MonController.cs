@@ -24,7 +24,7 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
 
     public Collider2D collision;
     public SpriteRenderer sr;
-    private MonAbillity monAbillity;
+    public MonAbillity monAbillity;
     private MonBehavior monBehavior;
     private ParticleSystem emitter;
     private float cpsTick = 1f;
@@ -42,6 +42,9 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
         sr.sprite = monScriptable.sprite;
 
         currencyIncrementStat = monScriptable.baseCurrencyIncrement;
+
+        if (nickname == string.Empty) { nickname = monScriptable.name; }
+
 
     }
 

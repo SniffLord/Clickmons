@@ -37,6 +37,6 @@ public class MonBehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        currentState.Loop(this);
     }
 }

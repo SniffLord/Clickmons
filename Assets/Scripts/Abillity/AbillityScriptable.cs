@@ -1,5 +1,7 @@
+using DG.Tweening;
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [CreateAssetMenu(fileName ="AbillityScriptable",menuName ="Clickmon/Abillity Scriptable")]
@@ -28,8 +30,9 @@ public class AbillityScriptable : ScriptableObject
     [Header("Currency Modifier Config")]
     public float currencyModifier;
 
-    public void Abillity()
+    public IEnumerator Abillity(MonBehavior monBehavior)
     {
+        monBehavior.transform.DOKill(false);
         switch (abillityType)
         {
             case AbillityType.CurrencyGain:
@@ -40,9 +43,21 @@ public class AbillityScriptable : ScriptableObject
                 break;
 
             case AbillityType.HideAndSeek:
-                break;
+                var color = monBehavior.monController.sr.color;
 
-
+                
+                monBehavior.RunCoroutine(HideAndSeek());
+                break; 
         }
+
+        yield return null;
+        monBehavior.Change(monBehavior.initialState);
+        
+    }
+
+    IEnumerator HideAndSeek()
+    {
+        Debug.Log("pikaboo");
+        yield return null;
     }
 }

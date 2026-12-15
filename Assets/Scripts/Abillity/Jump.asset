@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Jump
   m_EditorClassIdentifier: Assembly-CSharp::AbillityScriptable
   abillityType: 0
-  state: {fileID: 0}
-  abillityPowerDesc: 
+  state: {fileID: 11400000, guid: c075bccf596ead64f98909a66179016a, type: 2}
+  abillityPowerDesc: Money gained per Jump
   isInstantlyTriggered: 1
   stopsAllTweens: 1
   currencyGained: 3
