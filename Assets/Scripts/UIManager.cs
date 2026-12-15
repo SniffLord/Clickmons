@@ -93,7 +93,8 @@ public class UIManager : MonoBehaviour
     }
     public void upgradeCurrencyIncrement()
     {
-        selectedMon.currencyIncrementStat += 1;
+        if (CurrencyManager.instance.ReduceMoney(1)) { selectedMon.currencyIncrementStat += 1; }
+        
         updateMonData();
     }
     public void upgradeCurrencyPerSecond()

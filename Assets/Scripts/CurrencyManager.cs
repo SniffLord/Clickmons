@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using DG.Tweening;
+using System.Net;
 
 public class CurrencyManager : MonoBehaviour
 {
@@ -34,10 +35,21 @@ public class CurrencyManager : MonoBehaviour
         clickSeq.Append(moneyText.gameObject.transform.DOScaleY(shakeModifier, Random.Range(0.05f, 0.15f)))
             .Append(moneyText.gameObject.transform.DOScaleY(1f, Random.Range(0.05f, 0.1f)));
     }
-    public void AddCandy(int ammount)
+
+    public bool ReduceMoney(int ammount)
     {
-        mp += ammount;
+        if (money - ammount >= 0)
+        {
+            money -= ammount;
+            clickSeq = DOTween.Sequence();
+            clickSeq.Append(moneyText.gameObject.transform.DOScaleX(shakeModifier, Random.Range(0.05f, 0.15f)))
+                .Append(moneyText.gameObject.transform.DOScaleX(1f, Random.Range(0.05f, 0.1f))); ;
+            return true;
+        }
+        else { Debug.Log("poor"); return false; }
+
     }
+
 
     public string moneyShortened(int ammount)
     {
