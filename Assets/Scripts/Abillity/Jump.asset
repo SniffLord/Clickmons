@@ -19,3 +19,5 @@ MonoBehaviour:
   stopsAllTweens: 1
   currencyGained: 3
   currencyModifier: 0
+  baseCooldown: 0
+  minTimeLimit: 3

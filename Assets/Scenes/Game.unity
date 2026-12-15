@@ -4062,9 +4062,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 338668512962837295, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: isTicking
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 338668512962837295, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: abillityScriptable
       value: 
-      objectReference: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
+      objectReference: {fileID: 11400000, guid: 273df386805cc72459d46f8e49d2673a, type: 2}
+    - target: {fileID: 338668512962837295, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: initialAbillityCooldown
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4104,6 +4112,10 @@ PrefabInstance:
     - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: hasAbillity
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6222248691433299143, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: m_Name

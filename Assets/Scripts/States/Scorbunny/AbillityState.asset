@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d76f5fac9d521fa44b00ebc6c28e452b, type: 3}
   m_Name: AbillityState
   m_EditorClassIdentifier: Assembly-CSharp::AbillityState
-  velocity: 0
-  abillity: {fileID: 0}
+  nextState: {fileID: 11400000, guid: 8e76475f43247a54db4d9670d5c35cf1, type: 2}
+  abillity: {fileID: 11400000, guid: 273df386805cc72459d46f8e49d2673a, type: 2}

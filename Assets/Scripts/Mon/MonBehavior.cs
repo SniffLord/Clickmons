@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 
 
@@ -29,9 +30,17 @@ public class MonBehavior : MonoBehaviour
 
     public void RunCoroutine(IEnumerator routine)
     {
-        //Executes coroutines for states;
-
+        //Executes coroutines for states
+        //Also boolean for WaitUntil
+        
         StartCoroutine(routine);
+
+    }
+
+    IEnumerator DoCoroutineForStates(IEnumerator routine)
+    {
+        yield return routine;
+        
     }
 
     // Update is called once per frame

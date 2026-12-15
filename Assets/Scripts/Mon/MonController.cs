@@ -11,7 +11,7 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
 
     [Header("Objects")]
     [SerializeField] private GameObject root;
-    [SerializeField] private GameObject sprite;
+    public GameObject sprite;
     [SerializeField] private GameObject particle;
 
     [Header("Stats")]
@@ -20,14 +20,16 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     public int currencyIncrementStat;
     public int currencyPerSecondStat;
     public float abillityCooldownStat;
-    
 
+    [Header("Component Control")]
     public Collider2D collision;
     public SpriteRenderer sr;
     public MonAbillity monAbillity;
     private MonBehavior monBehavior;
     private ParticleSystem emitter;
     private float cpsTick = 1f;
+
+    public int[] upgradeCounts;
 
     void Start()
     {

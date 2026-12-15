@@ -20,6 +20,7 @@ public class AbillityState : BaseState
     }
     public override void Exit(MonBehavior monBehavior)
     {
+        monBehavior.monController.monAbillity.isTicking = true;
     }
 
 
