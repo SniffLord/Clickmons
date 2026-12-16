@@ -42,8 +42,8 @@ public class CurrencyManager : MonoBehaviour
         {
             money -= ammount;
             clickSeq = DOTween.Sequence();
-            clickSeq.Append(moneyText.gameObject.transform.DOScaleX(shakeModifier, Random.Range(0.05f, 0.15f)))
-                .Append(moneyText.gameObject.transform.DOScaleX(1f, Random.Range(0.05f, 0.1f))); ;
+            clickSeq.Append(moneyText.gameObject.transform.DOScaleY(1f/shakeModifier, Random.Range(0.05f, 0.15f)))
+                .Append(moneyText.gameObject.transform.DOScaleY(1f, Random.Range(0.05f, 0.1f))); ;
             return true;
         }
         else { Debug.Log("poor"); return false; }
