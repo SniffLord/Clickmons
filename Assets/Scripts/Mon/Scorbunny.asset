@@ -17,17 +17,15 @@ MonoBehaviour:
   abillityCost: 0
   upgradables:
   - type: 0
-    costScale: 1.14
-    upgradeScale: 0
+    costBase: 8
+    costScale: 1.5
+    upgradeBase: 1
+    upgradeScale: 1
   - type: 1
-    costScale: 0
-    upgradeScale: 0
-  - type: 2
-    costScale: 0
-    upgradeScale: 0
-  - type: 1
-    costScale: 0
-    upgradeScale: 0
+    costBase: 0
+    costScale: 1.5
+    upgradeBase: 0
+    upgradeScale: -1
   baseCurrencyIncrement: 1
   baseCurrencyPerSecond: 0
   baseAbillityCooldown: 0

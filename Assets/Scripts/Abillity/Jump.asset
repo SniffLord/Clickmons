@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Jump
   m_EditorClassIdentifier: Assembly-CSharp::AbillityScriptable
   abillityType: 0
+  abillityDesc: Every few seconds, this mon jumps. The jump gives 2x the money of
+    '$/Click'
   state: {fileID: 11400000, guid: c075bccf596ead64f98909a66179016a, type: 2}
-  abillityPowerDesc: Money gained per Jump
+  particle: {fileID: 0}
   isInstantlyTriggered: 1
   stopsAllTweens: 1
   currencyGained: 3

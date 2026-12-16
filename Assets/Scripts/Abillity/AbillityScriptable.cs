@@ -39,13 +39,15 @@ public class AbillityScriptable : ScriptableObject
 
     public IEnumerator Abillity(MonBehavior monBehavior)
     {
+        var monTransform = monBehavior.monController.sprite.transform;
         monBehavior.transform.DOKill(false);
         switch (abillityType)
         {
             case AbillityType.CurrencyGain:
-                var monTransform = monBehavior.monController.sprite.transform;
 
-                yield return monTransform.DOJump(monTransform.position, 0.5f, 1, 1f).SetEase(Ease.InOutCirc);
+
+                yield return monTransform.DOJump(monTransform.position, 2f, 1, 1f).SetEase(Ease.InOutCirc);
+
 
                 CurrencyManager.instance.AddMoney(currencyGained);
                 
@@ -62,7 +64,8 @@ public class AbillityScriptable : ScriptableObject
                 break; 
         }
 
-        yield return null;
+        yield return new WaitForSeconds(0.1f);
+        yield return monTransform.DOLocalMove(Vector3.zero, 1f);
         monBehavior.Change(monBehavior.initialState);
         
     }

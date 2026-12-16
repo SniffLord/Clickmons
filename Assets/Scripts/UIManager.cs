@@ -72,7 +72,6 @@ public class UIManager : MonoBehaviour
             abillityButtonText.text = "Abillity Unlocked!";
             abillityDescText.text = selectedMon.monAbillity.abillityScriptable.abillityDesc;
         }
- 
 
     }
 
@@ -83,17 +82,30 @@ public class UIManager : MonoBehaviour
 
     public void unlockAbillity()
     {
+        upgradeButtons[2].gameObject.GetComponent<Button>().interactable = false;
         selectedMon.hasAbillity = true;
         updateMonData();
     }
     public void upgradeCurrencyIncrement()
     {
-        if (CurrencyManager.instance.ReduceMoney(1)) { selectedMon.currencyIncrementStat += 1; }
-        
+        var upgradeButtonText = upgradeButtons[0].gameObject.GetComponentInChildren<TextMeshProUGUI>();
+        var upgradeCount = selectedMon.upgradeCounts[0];
+    
+        if (CurrencyManager.instance.ReduceMoney(upgradeCount++)) {
+            selectedMon.currencyIncrementStat += 1;
+            upgradeButtonText.text = "Money/Click" + " ($" + (upgradeCount++) + ")";
+
+            Debug.Log(1 + 2 ^ upgradeCount);
+
+            selectedMon.upgradeCounts[0]++;
+
+        }
+
         updateMonData();
     }
     public void upgradeCurrencyPerSecond()
     {
+        selectedMon.upgradeCounts[0] += 1;
         selectedMon.currencyPerSecondStat += 1;
         updateMonData();
     }

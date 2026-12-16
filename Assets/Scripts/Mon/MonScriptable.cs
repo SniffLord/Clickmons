@@ -17,7 +17,9 @@ public class MonScriptable : ScriptableObject
     [Serializable] public class UpgradeEntry
     {
         public UpgradeType type;
+        public int costBase;
         public float costScale;
+        public int upgradeBase;
         public float upgradeScale;
     }
 
