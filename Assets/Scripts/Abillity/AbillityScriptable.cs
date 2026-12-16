@@ -16,7 +16,8 @@ public class AbillityScriptable : ScriptableObject
     }
 
     [SerializeField] private AbillityType abillityType;
-    public string abillityPowerDesc;
+    [TextArea]
+    public string abillityDesc;
     public BaseState state;
     [SerializeField] private GameObject particle;
 

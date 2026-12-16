@@ -21,11 +21,11 @@ public class UIManager : MonoBehaviour
     public TMP_InputField monName;
     public TextMeshProUGUI CI_statText;
     public TextMeshProUGUI CPS_statText;
+    public TextMeshProUGUI abillityDescText;
 
     [Header("Upgrade Buttons")]
     public List<GameObject> upgradeButtons;
-    public GameObject unlockAbillityButton;
-    public List<GameObject> abillityUpgradeButtons;
+
 
     private void Awake()
     {
@@ -66,22 +66,14 @@ public class UIManager : MonoBehaviour
         CPS_statText.text = "$/Second : " + selectedMon.currencyPerSecondStat;
 
         //Check if abillity is unlocked or not
-        if (selectedMon.hasAbillity)
-        {
-            unlockAbillityButton.gameObject.SetActive(false);
-            foreach(GameObject button in abillityUpgradeButtons)
-            {
-                button.gameObject.SetActive(true);
-            }
+        var abillityButtonText = upgradeButtons[2].gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+
+        if (selectedMon.hasAbillity){
+            abillityButtonText.text = "Abillity Unlocked!";
+            abillityDescText.text = selectedMon.monAbillity.abillityScriptable.abillityDesc;
         }
-        else
-        {
-            unlockAbillityButton.gameObject.SetActive(true);
-            foreach (GameObject button in abillityUpgradeButtons)
-            {
-                button.gameObject.SetActive(false);
-            }
-        }
+ 
+
     }
 
     public void updateNickname()

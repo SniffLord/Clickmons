@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -29,6 +30,7 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     private ParticleSystem emitter;
     private float cpsTick = 1f;
 
+    [Header("Upgrade Tracker")]
     public int[] upgradeCounts;
 
     void Start()
