@@ -58,12 +58,13 @@ public class UIManager : MonoBehaviour
     {
         var monUpgradeData = selectedMon.monScriptable;
         int cost = Mathf.RoundToInt(monUpgradeData.upgradables[0].costBase * math.pow(monUpgradeData.upgradables[0].costScale, selectedMon.upgradeCounts[0]));
+        int otherCost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
 
         var upgradeButtonText = upgradeButtons[0].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         upgradeButtonText.text = "Money/Click" + " ($" + (cost) + ")";
 
         var otherUpgradeButtonText = upgradeButtons[1].gameObject.GetComponentInChildren<TextMeshProUGUI>();
-        otherUpgradeButtonText.text = "Money/Click" + " ($" + (selectedMon.upgradeCounts[1] + 1) + ")";
+        otherUpgradeButtonText.text = "Money/Click" + " ($" + (otherCost) + ")";
 
         //Check for nickname
         if (selectedMon.nickname == "" || selectedMon.nickname == string.Empty) { monName.text = selectedMon.monScriptable.name; }
@@ -113,14 +114,16 @@ public class UIManager : MonoBehaviour
     public void upgradeCurrencyPerSecond()
     {
         var upgradeButtonText = upgradeButtons[1].gameObject.GetComponentInChildren<TextMeshProUGUI>();
+        var monUpgradeData = selectedMon.monScriptable;
 
-        if (CurrencyManager.instance.ReduceMoney(selectedMon.upgradeCounts[1] + 1))
+        int cost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
+        if (CurrencyManager.instance.ReduceMoney(cost))
         {
             selectedMon.currencyPerSecondStat += 1;
             selectedMon.upgradeCounts[1]++;
-
+            cost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
         }
-        upgradeButtonText.text = "Money/Second" + " ($" + (selectedMon.upgradeCounts[1]) + ")";
+        upgradeButtonText.text = "Money/Second" + " ($" + (cost) + ")";
         updateMonData();
     }
 }
