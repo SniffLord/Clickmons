@@ -21,8 +21,11 @@ public class UIManager : MonoBehaviour
     public TMP_InputField monName;
     public TextMeshProUGUI CI_statText;
     public TextMeshProUGUI CPS_statText;
-    public Button unlockAbillityButton;
-    public List<Button> abillityUpgradeButtons;
+
+    [Header("Upgrade Buttons")]
+    public List<GameObject> upgradeButtons;
+    public GameObject unlockAbillityButton;
+    public List<GameObject> abillityUpgradeButtons;
 
     private void Awake()
     {
@@ -66,7 +69,7 @@ public class UIManager : MonoBehaviour
         if (selectedMon.hasAbillity)
         {
             unlockAbillityButton.gameObject.SetActive(false);
-            foreach(Button button in abillityUpgradeButtons)
+            foreach(GameObject button in abillityUpgradeButtons)
             {
                 button.gameObject.SetActive(true);
             }
@@ -74,7 +77,7 @@ public class UIManager : MonoBehaviour
         else
         {
             unlockAbillityButton.gameObject.SetActive(true);
-            foreach (Button button in abillityUpgradeButtons)
+            foreach (GameObject button in abillityUpgradeButtons)
             {
                 button.gameObject.SetActive(false);
             }
@@ -102,4 +105,7 @@ public class UIManager : MonoBehaviour
         selectedMon.currencyPerSecondStat += 1;
         updateMonData();
     }
+
+    public void updateUpgradeCosts()
+    {    }
 }
