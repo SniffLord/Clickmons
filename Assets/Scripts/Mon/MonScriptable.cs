@@ -18,7 +18,7 @@ public class MonScriptable : ScriptableObject
     {
         public UpgradeType type;
         public int costBase;
-        public float costScale;
+        public float costScale; //baseCost*costScale^upgradeCount
         public int upgradeBase;
         public float upgradeScale;
     }

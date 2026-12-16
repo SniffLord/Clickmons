@@ -22,6 +22,7 @@ public class CurrencyManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        money = 0;
     }
     private void Update()
     {
@@ -38,7 +39,7 @@ public class CurrencyManager : MonoBehaviour
 
     public bool ReduceMoney(int ammount)
     {
-        if (money - ammount >= 0)
+        if (money - ammount >= 0 )
         {
             money -= ammount;
             clickSeq = DOTween.Sequence();
