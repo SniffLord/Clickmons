@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
   sprite: {fileID: 21300000, guid: 25fe5863297b7bb40ac3fe2bc272be79, type: 3}
   abillity: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
-  abillityCost: 0
+  abillityCost: 100
   upgradables:
   - type: 0
-    costBase: 8
-    costScale: 1.5
+    costBase: 18
+    costScale: 1.2
     upgradeBase: 1
     upgradeScale: 1
   - type: 1
-    costBase: 0
+    costBase: 21
     costScale: 1.5
     upgradeBase: 0
     upgradeScale: -1

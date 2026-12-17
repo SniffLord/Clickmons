@@ -19,7 +19,7 @@ public class AbillityScriptable : ScriptableObject
     [TextArea]
     public string abillityDesc;
     public BaseState state;
-    [SerializeField] private GameObject particle;
+    public GameObject particle;
 
     //[SerializeField] private AbillityAnimation abillityAnim;
 
@@ -40,10 +40,12 @@ public class AbillityScriptable : ScriptableObject
         var monController = monBehavior.monController;
         var monTransform = monController.sprite.transform;
         monBehavior.transform.DOKill(false);
+
+        Instantiate(particle, monTransform);
+
         switch (abillityType)
         {
             case AbillityType.CurrencyGain:
-
 
                 yield return monTransform.DOJump(monTransform.position, 2f, 1, 1f).SetEase(Ease.InOutCirc);
 
@@ -58,8 +60,8 @@ public class AbillityScriptable : ScriptableObject
             case AbillityType.HideAndSeek:
                 var color = monBehavior.monController.sr.color;
                 
-                monBehavior.RunCoroutine(HideAndSeek(monBehavior));
                 //monBehavior.RunCoroutine(HideAndSeek(monBehavior));
+                ////monBehavior.RunCoroutine(HideAndSeek(monBehavior));
                 break; 
         }
 
