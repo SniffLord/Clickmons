@@ -27,8 +27,6 @@ public class AbillityScriptable : ScriptableObject
     public bool isInstantlyTriggered;
     public bool stopsAllTweens;
 
-    [Header("Currency Gain Config")]
-    public int currencyGained;
 
     [Header("Currency Modifier Config")]
     public float currencyModifier;
@@ -39,7 +37,8 @@ public class AbillityScriptable : ScriptableObject
 
     public IEnumerator Abillity(MonBehavior monBehavior)
     {
-        var monTransform = monBehavior.monController.sprite.transform;
+        var monController = monBehavior.monController;
+        var monTransform = monController.sprite.transform;
         monBehavior.transform.DOKill(false);
         switch (abillityType)
         {
@@ -49,7 +48,7 @@ public class AbillityScriptable : ScriptableObject
                 yield return monTransform.DOJump(monTransform.position, 2f, 1, 1f).SetEase(Ease.InOutCirc);
 
 
-                CurrencyManager.instance.AddMoney(currencyGained);
+                CurrencyManager.instance.AddMoney(monController.currencyIncrementStat * 2);
                 
                 break;
 

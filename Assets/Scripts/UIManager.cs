@@ -59,12 +59,14 @@ public class UIManager : MonoBehaviour
         var monUpgradeData = selectedMon.monScriptable;
         int cost = Mathf.RoundToInt(monUpgradeData.upgradables[0].costBase * math.pow(monUpgradeData.upgradables[0].costScale, selectedMon.upgradeCounts[0]));
         int otherCost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
+        int abillityCost = monUpgradeData.abillityCost;
 
         var upgradeButtonText = upgradeButtons[0].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         upgradeButtonText.text = "Money/Click" + " ($" + (cost) + ")";
 
         var otherUpgradeButtonText = upgradeButtons[1].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         otherUpgradeButtonText.text = "Money/Click" + " ($" + (otherCost) + ")";
+
 
         //Check for nickname
         if (selectedMon.nickname == "" || selectedMon.nickname == string.Empty) { monName.text = selectedMon.monScriptable.name; }
@@ -75,12 +77,14 @@ public class UIManager : MonoBehaviour
         CPS_statText.text = "$/Second : " + selectedMon.currencyPerSecondStat;
 
         //Check if abillity is unlocked or not
-        var abillityButtonText = upgradeButtons[2].gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
 
+        var abillityButtonText = upgradeButtons[2].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         if (selectedMon.hasAbillity){
             abillityButtonText.text = "Abillity Unlocked!";
             abillityDescText.text = selectedMon.monAbillity.abillityScriptable.abillityDesc;
+            upgradeButtons[2].gameObject.GetComponent<Button>().interactable = false;
         }
+        else { abillityButtonText.text = "Unlock Abillity ($" + abillityCost + ")"; }
 
     }
 
@@ -91,8 +95,15 @@ public class UIManager : MonoBehaviour
 
     public void unlockAbillity()
     {
-        upgradeButtons[2].gameObject.GetComponent<Button>().interactable = false;
-        selectedMon.hasAbillity = true;
+        var upgradeButtonText = upgradeButtons[2].gameObject.GetComponentInChildren<TextMeshProUGUI>();
+        var monUpgradeData = selectedMon.monScriptable;
+        int cost = monUpgradeData.abillityCost;
+
+        if (CurrencyManager.instance.ReduceMoney(cost))
+        {
+            upgradeButtons[2].gameObject.GetComponent<Button>().interactable = false;
+            selectedMon.hasAbillity = true;
+        }
         updateMonData();
     }
     public void upgradeCurrencyIncrement()

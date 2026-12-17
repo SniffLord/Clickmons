@@ -10,8 +10,7 @@ public class MonScriptable : ScriptableObject
     {
         currencyIncrement,
         currencyPerSecond,
-        abillityCooldown,
-        abillityPower
+        abillityUnlock
     }
 
     [Serializable] public class UpgradeEntry
