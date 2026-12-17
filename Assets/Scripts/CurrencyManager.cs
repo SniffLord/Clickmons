@@ -8,7 +8,7 @@ public class CurrencyManager : MonoBehaviour
     public static CurrencyManager instance;
 
     [Header("Money")]
-    [SerializeField] private int money;
+    public int money;
     [SerializeField] private TextMeshProUGUI moneyText;
 
     [Header("Magic Powder")]

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6492891828107321742}
   - component: {fileID: -603554351115561946}
   m_Layer: 0
-  m_Name: ClickParticles
+  m_Name: Yellow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

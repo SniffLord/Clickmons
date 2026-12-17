@@ -73,7 +73,8 @@ public class UIManager : MonoBehaviour
         CPS_statText.text = "$/Second : " + selectedMon.currencyPerSecondStat;
 
         //Check if abillity is unlocked or not
-
+        //Abillity description is based on the abillityScriptable in monAbillity
+        //unlockAbillity should change the monAbillity abillity based on monScriptable
         var abillityButtonText = upgradeButtons[2].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         if (selectedMon.hasAbillity) {
             abillityButtonText.text = "Abillity Unlocked!";
@@ -93,12 +94,15 @@ public class UIManager : MonoBehaviour
     {
         var upgradeButtonText = upgradeButtons[2].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         var monUpgradeData = selectedMon.monScriptable;
+        var monAbillity = selectedMon.monAbillity;
         int cost = monUpgradeData.abillityCost;
 
         if (CurrencyManager.instance.ReduceMoney(cost))
         {
             upgradeButtons[2].gameObject.GetComponent<Button>().interactable = false;
             selectedMon.hasAbillity = true;
+
+            monAbillity.abillityScriptable = monUpgradeData.abillity;
         }
         updateMonData();
     }
@@ -141,12 +145,11 @@ public class UIManager : MonoBehaviour
         result = Mathf.RoundToInt(monUpgradeData.upgradables[index].costBase * math.pow(monUpgradeData.upgradables[index].costScale, selectedMon.upgradeCounts[index]));
         return result;
     }
-    string updateUpgradeButtonText(int index,string baseText,int cost)
+    void updateUpgradeButtonText(int index,string baseText,int cost)
     {
         string txt;
-        var otherUpgradeButtonText = upgradeButtons[1].gameObject.GetComponentInChildren<TextMeshProUGUI>();
+        var UpgradeButtonText = upgradeButtons[index].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         txt = baseText + " ($" + (cost) + ")";
-
-        return txt;
+        UpgradeButtonText.text = txt;
     }
 }
