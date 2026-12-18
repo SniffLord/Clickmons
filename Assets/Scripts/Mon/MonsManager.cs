@@ -27,6 +27,7 @@ public class MonsManager : MonoBehaviour
 
         monObject.GetComponent<MonController>().monScriptable = mon;
 
+        if(Mons.Count >= 6) { Debug.Log("india"); return; }
         if (CurrencyManager.instance.ReduceMoney(mon.monCost))
         {
             GameObject spawnedMon = Instantiate(monObject,Vector3.zero, Quaternion.identity);

@@ -39,7 +39,6 @@ public class AbillityScriptable : ScriptableObject
     {
         var monController = monBehavior.monController;
         var monTransform = monController.sprite.transform;
-        var currencyManager = CurrencyManager.instance;
         monBehavior.transform.DOKill(false);
 
         Instantiate(particle, monTransform);
@@ -49,7 +48,7 @@ public class AbillityScriptable : ScriptableObject
             case AbillityType.CurrencyGain:
 
                 yield return monTransform.DOJump(monTransform.position, 2f, 1, 1f).SetEase(Ease.InOutCirc);
-                currencyManager.AddMoney(monController.currencyIncrementStat * 2);
+                CurrencyManager.instance.AddMoney(monController.currencyIncrementStat * 2);
                 
                 break;
 
@@ -57,8 +56,8 @@ public class AbillityScriptable : ScriptableObject
                 float percent = UnityEngine.Random.Range(1f, 8f);
 
                 yield return monTransform.DOScaleY(0.2f,1f);
-                Debug.Log("Bloomed :" + Mathf.CeilToInt(currencyManager.money * percent / 100f));
-                currencyManager.AddMoney(Mathf.CeilToInt(currencyManager.money*percent/100));
+                Debug.Log("Bloomed :" + Mathf.CeilToInt(CurrencyManager.instance.money * percent / 100f));
+                CurrencyManager.instance.AddMoney(Mathf.CeilToInt(CurrencyManager.instance.money*percent/100));
 
                 break;
 
