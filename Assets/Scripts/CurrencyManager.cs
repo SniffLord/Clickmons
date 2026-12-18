@@ -29,7 +29,7 @@ public class CurrencyManager : MonoBehaviour
         moneyText.text = moneyShortened(money);
     }
 
-    public void AddMoney(int ammount)
+    public void AddMoney(long ammount)
     {
         money += (long)ammount;
         clickSeq = DOTween.Sequence();
@@ -56,10 +56,10 @@ public class CurrencyManager : MonoBehaviour
     {
         string shortened = string.Empty;
 
-        if (ammount >= 1000000000000) { shortened = (money / 1000000000000f).ToString("F2") + "T"; }
-        else if (ammount >= 1000000000) { shortened = (money/ 1000000000f).ToString("F2") + "b"; }
-        else if (ammount >= 1000000) { shortened = (money/1000000f).ToString("F2") + "m"; }
-        else if (ammount >= 1000) { shortened = (money/1000f).ToString("F1") + "k"; }
+        if (ammount >= 1000000000000) { shortened = (ammount / 1000000000000f).ToString("F2") + "T"; }
+        else if (ammount >= 1000000000) { shortened = (ammount/ 1000000000f).ToString("F2") + "b"; }
+        else if (ammount >= 1000000) { shortened = (ammount / 1000000f).ToString("F2") + "m"; }
+        else if (ammount >= 1000) { shortened = (ammount / 1000f).ToString("F1") + "k"; }
         else { shortened = ammount.ToString(); }
 
         return shortened;

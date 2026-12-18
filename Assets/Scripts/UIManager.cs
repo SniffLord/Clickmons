@@ -111,14 +111,15 @@ public class UIManager : MonoBehaviour
         var monUpgradeData = selectedMon.monScriptable;
 
         int cost = Mathf.RoundToInt(monUpgradeData.upgradables[0].costBase * math.pow(monUpgradeData.upgradables[0].costScale, selectedMon.upgradeCounts[0]));
-        Debug.Log(cost);
+
 
         if (CurrencyManager.instance.ReduceMoney(cost)) {
             selectedMon.currencyIncrementStat += 1;
             selectedMon.upgradeCounts[0]++;
             cost = Mathf.RoundToInt(monUpgradeData.upgradables[0].costBase * math.pow(monUpgradeData.upgradables[0].costScale, selectedMon.upgradeCounts[0]));
+            Debug.Log(cost);
         }
-        upgradeButtonText.text = "Money/Click" + " ($" + CurrencyManager.instance.moneyShortened(cost) + ")";
+        upgradeButtonText.text = "Money/Click" + " ($" + CurrencyManager.instance.moneyShortened((long)cost) + ")";
         updateMonData();
     }
     public void upgradeCurrencyPerSecond()
