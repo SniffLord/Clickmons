@@ -6,14 +6,18 @@ public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
 
+    public int monMax;
+    public int monLimit;
+    public int monLimitCost;
+    public float monLimitCostScale;
+
     public List<MonController> Mons;
     [SerializeField] private GameObject baseMon;
-
+    public int cost;
     private void Awake()
     {
         instance = this;
     }
-
     public void setMonCollisions(bool toggle)
     {
         foreach(MonController mon in Mons)
@@ -27,12 +31,26 @@ public class MonsManager : MonoBehaviour
 
         monObject.GetComponent<MonController>().monScriptable = mon;
 
-        if(Mons.Count >= 6) { Debug.Log("india"); return; }
+        if(Mons.Count >= monLimit) { Debug.Log("india"); return; }
         if (CurrencyManager.instance.ReduceMoney(mon.monCost))
         {
             GameObject spawnedMon = Instantiate(monObject,Vector3.zero, Quaternion.identity);
             Mons.Add(spawnedMon.GetComponent<MonController>());
  
         }
+    }
+    public void extendMonLimit()
+    {
+        updateCost();
+
+        if (monLimit >= monMax) { return; }
+        if (CurrencyManager.instance.ReduceMoney(cost))
+        {
+            monLimit++;
+        }
+    }
+    public void updateCost()
+    {
+        cost = Mathf.FloorToInt(monLimitCost * Mathf.Pow(monLimitCostScale, monLimit));
     }
 }

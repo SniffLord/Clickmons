@@ -8,7 +8,7 @@ public class CurrencyManager : MonoBehaviour
     public static CurrencyManager instance;
 
     [Header("Money")]
-    public int money;
+    public long money;
     [SerializeField] private TextMeshProUGUI moneyText;
 
     [Header("Magic Powder")]
@@ -31,7 +31,7 @@ public class CurrencyManager : MonoBehaviour
 
     public void AddMoney(int ammount)
     {
-        money += ammount;
+        money += (long)ammount;
         clickSeq = DOTween.Sequence();
         clickSeq.Append(moneyText.gameObject.transform.DOScaleY(shakeModifier, Random.Range(0.05f, 0.15f)))
             .Append(moneyText.gameObject.transform.DOScaleY(1f, Random.Range(0.05f, 0.1f)));
@@ -39,9 +39,9 @@ public class CurrencyManager : MonoBehaviour
 
     public bool ReduceMoney(int ammount)
     {
-        if (money - ammount >= 0 )
+        if (money - (long)ammount >= 0 )
         {
-            money -= ammount;
+            money -= (long)ammount;
             clickSeq = DOTween.Sequence();
             clickSeq.Append(moneyText.gameObject.transform.DOScaleY(1f/shakeModifier, Random.Range(0.05f, 0.15f)))
                 .Append(moneyText.gameObject.transform.DOScaleY(1f, Random.Range(0.05f, 0.1f))); ;
@@ -52,13 +52,14 @@ public class CurrencyManager : MonoBehaviour
     }
 
 
-    public string moneyShortened(int ammount)
+    public string moneyShortened(long ammount)
     {
         string shortened = string.Empty;
 
-        if (ammount >= 1000000000) { shortened = (money/ 1000000000f).ToString("F2") + "b"; }
+        if (ammount >= 1000000000000) { shortened = (money / 1000000000000f).ToString("F2") + "T"; }
+        else if (ammount >= 1000000000) { shortened = (money/ 1000000000f).ToString("F2") + "b"; }
         else if (ammount >= 1000000) { shortened = (money/1000000f).ToString("F2") + "m"; }
-        else if (ammount >= 1000) { shortened = (money/1000f).ToString("F2") + "k"; }
+        else if (ammount >= 1000) { shortened = (money/1000f).ToString("F1") + "k"; }
         else { shortened = ammount.ToString(); }
 
         return shortened;
