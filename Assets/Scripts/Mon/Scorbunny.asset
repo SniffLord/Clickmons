@@ -18,12 +18,12 @@ MonoBehaviour:
   upgradables:
   - type: 0
     costBase: 18
-    costScale: 1.2
+    costScale: 1.35
     upgradeBase: 1
     upgradeScale: 1
   - type: 1
     costBase: 21
-    costScale: 1.5
+    costScale: 1.1
     upgradeBase: 0
     upgradeScale: -1
   baseCurrencyIncrement: 1

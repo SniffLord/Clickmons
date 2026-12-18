@@ -12,9 +12,8 @@ public class UIManager : MonoBehaviour
     public static UIManager instance;
     [SerializeField] private float fadeTime;
 
-    [Tooltip("The button that switches between Wallet, Mons, Inventory, and Index")]
-    [SerializeField] private CanvasGroup QuickBar;
-
+    [Header("Shop Tab")]
+    public CanvasGroup shopTab;
 
     [Header("Mon Data Tab")]
     public MonController selectedMon;
@@ -37,7 +36,7 @@ public class UIManager : MonoBehaviour
 
     public void openTab(CanvasGroup cg)
     {
-        updateMonData();
+        if(cg == monDataTab) { updateMonData(); }
         MonsManager.instance.setMonCollisions(false);
 
         cg.interactable = true;

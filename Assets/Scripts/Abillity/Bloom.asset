@@ -16,7 +16,7 @@ MonoBehaviour:
   abillityDesc: 'Every few seconds, this mon prays. Its prayer gifts 1%-8% of your
     current money. '
   state: {fileID: 11400000, guid: c075bccf596ead64f98909a66179016a, type: 2}
-  particle: {fileID: 3595607762396104744, guid: d133d2417438f7f438d17f5fabc0d245, type: 3}
+  particle: {fileID: 3595607762396104744, guid: 586158f8695fc0946b05682d8462e6b7, type: 3}
   isInstantlyTriggered: 1
   stopsAllTweens: 1
   currencyModifier: 0
