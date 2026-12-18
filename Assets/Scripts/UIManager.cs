@@ -118,7 +118,7 @@ public class UIManager : MonoBehaviour
             selectedMon.upgradeCounts[0]++;
             cost = Mathf.RoundToInt(monUpgradeData.upgradables[0].costBase * math.pow(monUpgradeData.upgradables[0].costScale, selectedMon.upgradeCounts[0]));
         }
-        upgradeButtonText.text = "Money/Click" + " ($" + (cost) + ")";
+        upgradeButtonText.text = "Money/Click" + " ($" + CurrencyManager.instance.moneyShortened(cost) + ")";
         updateMonData();
     }
     public void upgradeCurrencyPerSecond()
@@ -133,7 +133,7 @@ public class UIManager : MonoBehaviour
             selectedMon.upgradeCounts[1]++;
             cost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
         }
-        upgradeButtonText.text = "Money/Second" + " ($" + (cost) + ")";
+        upgradeButtonText.text = "Money/Second" + " ($" + CurrencyManager.instance.moneyShortened(cost) + ")";
         updateMonData();
     }
     int calculateCost(int index)
@@ -148,7 +148,7 @@ public class UIManager : MonoBehaviour
     {
         string txt;
         var UpgradeButtonText = upgradeButtons[index].gameObject.GetComponentInChildren<TextMeshProUGUI>();
-        txt = baseText + " ($" + (cost) + ")";
+        txt = baseText + " ($" + CurrencyManager.instance.moneyShortened(cost) + ")";
         UpgradeButtonText.text = txt;
     }
 }

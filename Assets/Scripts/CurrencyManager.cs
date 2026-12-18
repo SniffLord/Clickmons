@@ -22,7 +22,7 @@ public class CurrencyManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
-        money = 0;
+        //money = 0;
     }
     private void Update()
     {
