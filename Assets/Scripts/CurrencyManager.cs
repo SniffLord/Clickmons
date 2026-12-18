@@ -54,13 +54,13 @@ public class CurrencyManager : MonoBehaviour
 
     public string moneyShortened(int ammount)
     {
-        string shortened = string.Empty;
+        //string shortened = string.Empty;
 
-        if (ammount > 1000000000) { shortened = (ammount / 1000000000f) * 10000000f / 10000000f + "b"; }
-        else if (ammount > 1000000) { shortened = (ammount / 1000000f) * 100000f / 100000f + "m"; }
-        else if (ammount > 1000) { shortened = (ammount / 1000f)*100f + "k"; }
-        else { shortened = ammount.ToString(); }
+        //if (ammount > 1000000000) { shortened = (ammount / 1000000000f) * 100f / 100f + "b"; }
+        //else if (ammount > 1000000) { shortened = (ammount / 1000000f) * 100f / 100f + "m"; }
+        //else if (ammount > 1000) { shortened = (ammount / 1000f)*100f + "k"; }
+        //else { shortened = ammount.ToString(); }
 
-        return shortened;
+        return ammount.ToString();
     }
 }

@@ -30,10 +30,6 @@ public class UIManager : MonoBehaviour
         instance = this;
     }
 
-    private void Start()
-    {
-    }
-
     public void openTab(CanvasGroup cg)
     {
         if(cg == monDataTab) { updateMonData(); }
@@ -80,7 +76,11 @@ public class UIManager : MonoBehaviour
             abillityDescText.text = selectedMon.monAbillity.abillityScriptable.abillityDesc;
             upgradeButtons[2].gameObject.GetComponent<Button>().interactable = false;
         }
-        else { abillityButtonText.text = "Unlock Abillity ($" + abillityCost + ")"; }
+        else {
+            abillityButtonText.text = "Unlock Abillity ($" + abillityCost + ")";
+            abillityDescText.text = string.Empty;
+            upgradeButtons[2].gameObject.GetComponent<Button>().interactable = true;
+        }
 
     }
 

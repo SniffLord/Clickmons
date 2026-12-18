@@ -7,6 +7,7 @@ public class MonsManager : MonoBehaviour
     public static MonsManager instance;
 
     public List<MonController> Mons;
+    [SerializeField] private GameObject baseMon;
 
     private void Awake()
     {
@@ -18,6 +19,19 @@ public class MonsManager : MonoBehaviour
         foreach(MonController mon in Mons)
         {
             mon.collision.enabled = toggle;
+        }
+    }
+    public void buyMon(MonScriptable mon)
+    {
+        GameObject monObject = baseMon;
+
+        monObject.GetComponent<MonController>().monScriptable = mon;
+
+        if (CurrencyManager.instance.ReduceMoney(mon.monCost))
+        {
+            GameObject spawnedMon = Instantiate(monObject,Vector3.zero, Quaternion.identity);
+            Mons.Add(spawnedMon.GetComponent<MonController>());
+ 
         }
     }
 }

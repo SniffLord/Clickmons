@@ -25,6 +25,7 @@ public class MonScriptable : ScriptableObject
     public Sprite sprite;
     public AbillityScriptable abillity;
     public int abillityCost;
+    public int monCost;
 
     [SerializeField] public List<UpgradeEntry> upgradables;
 

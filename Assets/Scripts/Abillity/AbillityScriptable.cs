@@ -57,8 +57,8 @@ public class AbillityScriptable : ScriptableObject
                 float percent = UnityEngine.Random.Range(1f, 8f);
 
                 yield return monTransform.DOScaleY(0.2f,1f);
-                Debug.Log("Bloomed :" + Mathf.CeilToInt(currencyManager.money * (percent / 100f)) + monController.currencyPerSecondStat);
-                currencyManager.AddMoney(Mathf.CeilToInt(currencyManager.money*(percent/100f))+monController.currencyPerSecondStat);
+                Debug.Log("Bloomed :" + Mathf.CeilToInt(currencyManager.money * percent / 100f));
+                currencyManager.AddMoney(Mathf.CeilToInt(currencyManager.money*percent/100));
 
                 break;
 

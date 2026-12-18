@@ -4983,7 +4983,6 @@ MonoBehaviour:
   root: {fileID: 0}
   sprite: {fileID: 0}
   particle: {fileID: 4275173406049099465}
-  abillityParticle: {fileID: 7104168202727094243}
   nickname: 
   hasAbillity: 0
   currencyIncrementStat: 0
@@ -5021,7 +5020,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonAbillity
   abillityScriptable: {fileID: 0}
-  isTicking: 0
+  isTicking: 1
   initialAbillityCooldown: 3
   abillityCooldown: 0
 --- !u!61 &6278910794112680711

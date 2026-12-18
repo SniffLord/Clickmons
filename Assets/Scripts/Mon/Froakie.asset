@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a32abc113714a144b9ea99e1cb425bb, type: 3}
   m_Name: Froakie
   m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
-  sprite: {fileID: 5491300434412557144, guid: dad6fe7551246744babef0332cfdf9de, type: 3}
+  sprite: {fileID: 21300000, guid: dad6fe7551246744babef0332cfdf9de, type: 3}
   abillity: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
   abillityCost: 85
+  monCost: 120
   upgradables:
   - type: 0
     costBase: 10
