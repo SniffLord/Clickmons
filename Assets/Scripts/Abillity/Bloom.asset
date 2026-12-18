@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25a50f5f6b41f9943b43bde2db7e9e04, type: 3}
   m_Name: Bloom
   m_EditorClassIdentifier: Assembly-CSharp::AbillityScriptable
-  abillityType: 0
-  abillityDesc: 'Every few seconds, this mon prays. Its prayer gifts 1%-5% of your
+  abillityType: 1
+  abillityDesc: 'Every few seconds, this mon prays. Its prayer gifts 1%-8% of your
     current money. '
   state: {fileID: 11400000, guid: c075bccf596ead64f98909a66179016a, type: 2}
-  particle: {fileID: 0}
+  particle: {fileID: 3595607762396104744, guid: d133d2417438f7f438d17f5fabc0d245, type: 3}
   isInstantlyTriggered: 1
   stopsAllTweens: 1
   currencyModifier: 0

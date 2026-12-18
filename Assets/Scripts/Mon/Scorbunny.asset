@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Scorbunny
   m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
   sprite: {fileID: 21300000, guid: 25fe5863297b7bb40ac3fe2bc272be79, type: 3}
-  abillity: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
+  abillity: {fileID: 11400000, guid: bb300a9ea177132409ed9a96675f0040, type: 2}
   abillityCost: 100
   upgradables:
   - type: 0

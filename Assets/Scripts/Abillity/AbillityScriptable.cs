@@ -12,7 +12,7 @@ public class AbillityScriptable : ScriptableObject
     {
         CurrencyGain,
         CurrencyModify,
-        HideAndSeek
+        CoinDrop
     }
 
     [SerializeField] private AbillityType abillityType;
@@ -57,11 +57,12 @@ public class AbillityScriptable : ScriptableObject
                 float percent = UnityEngine.Random.Range(1f, 8f);
 
                 yield return monTransform.DOScaleY(0.2f,1f);
+                Debug.Log("Bloomed :" + Mathf.CeilToInt(currencyManager.money * (percent / 100f)) + monController.currencyPerSecondStat);
                 currencyManager.AddMoney(Mathf.CeilToInt(currencyManager.money*(percent/100f))+monController.currencyPerSecondStat);
 
                 break;
 
-            case AbillityType.HideAndSeek:
+            case AbillityType.CoinDrop:
                 var color = monBehavior.monController.sr.color;
                 
                 //monBehavior.RunCoroutine(HideAndSeek(monBehavior));
