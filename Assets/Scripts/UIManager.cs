@@ -25,6 +25,12 @@ public class UIManager : MonoBehaviour
 
     [Header("Upgrade Buttons")]
     public List<GameObject> upgradeButtons;
+
+    [Header("Achievemnts")]
+    public TextMeshProUGUI AchievementButton; //The text is controlled, not the button
+    public Color[] colors;
+
+    [SerializeField] private CanvasGroup activeTab;
     private void Awake()
     {
         instance = this;
@@ -32,6 +38,9 @@ public class UIManager : MonoBehaviour
 
     public void openTab(CanvasGroup cg)
     {
+        if (cg != activeTab && activeTab != null) { closeTab(activeTab); }
+
+        activeTab = cg;
         if(cg == monDataTab) { updateMonData(); }
         MonsManager.instance.setMonCollisions(false);
 
@@ -47,6 +56,8 @@ public class UIManager : MonoBehaviour
         cg.DOFade(0f, fadeTime);
         cg.blocksRaycasts = false;
         cg.interactable = false;
+
+        activeTab = null;
     }
 
     public void updateMonData()
