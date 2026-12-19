@@ -10,8 +10,6 @@ public class AbillityState : BaseState
     public override void Loop(MonBehavior monBehavior){    }
     public override void Enter(MonBehavior monBehavior)
     {
-        Debug.Log(monBehavior.monController.nickname+" abillity proc!");
-
         abillity = monBehavior.monController.monAbillity.abillityScriptable;
 
         monBehavior.StopAllCoroutines();

@@ -12,7 +12,7 @@ public class AbillityScriptable : ScriptableObject
     {
         CurrencyGain,
         CurrencyModify,
-        CoinDrop
+        CritRate
     }
 
     [SerializeField] private AbillityType abillityType;
@@ -26,6 +26,7 @@ public class AbillityScriptable : ScriptableObject
     [Header("Proc Settings")]
     public bool isInstantlyTriggered;
     public bool stopsAllTweens;
+    public bool passiveAbillity;
 
 
     [Header("Currency Modifier Config")]
@@ -35,13 +36,15 @@ public class AbillityScriptable : ScriptableObject
     public float baseCooldown;
     public float minTimeLimit;
 
+    public bool alreadyTriggered;
+
     public IEnumerator Abillity(MonBehavior monBehavior)
     {
         var monController = monBehavior.monController;
         var monTransform = monController.sprite.transform;
         monBehavior.transform.DOKill(false);
 
-        Instantiate(particle, monTransform);
+        if (particle != null) { Instantiate(particle, monTransform); }
 
         switch (abillityType)
         {
@@ -61,11 +64,20 @@ public class AbillityScriptable : ScriptableObject
 
                 break;
 
-            case AbillityType.CoinDrop:
-                var color = monBehavior.monController.sr.color;
-                
-                //monBehavior.RunCoroutine(HideAndSeek(monBehavior));
-                ////monBehavior.RunCoroutine(HideAndSeek(monBehavior));
+            case AbillityType.CritRate:
+                if (alreadyTriggered)
+                {
+                    //Do nothing
+                    Debug.Log("alr boost");
+                }
+                else
+                {
+                    Debug.Log("boostcrit");
+                    MonsManager.instance.critRateBonus++;
+                    alreadyTriggered=true;
+
+                    MonsManager.instance.boostCritRate();
+                }
                 break; 
         }
 

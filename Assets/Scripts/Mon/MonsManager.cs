@@ -5,8 +5,11 @@ public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
 
-    [Range(0f,100f)]
+    [Range(0f, 100f)]
+    public float baseCritRate;
+    [Range(0f, 100f)]
     public float globalCritRate;
+    public int critRateBonus;
 
     [Header("Mon Slots")]
     public int monMax;
@@ -20,6 +23,7 @@ public class MonsManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        baseCritRate = globalCritRate;
     }
     public void setMonCollisions(bool toggle)
     {
@@ -55,5 +59,9 @@ public class MonsManager : MonoBehaviour
     public void updateCost()
     {
         cost = Mathf.FloorToInt(monLimitCost * Mathf.Pow(monLimitCostScale, monLimit));
+    }
+    public void boostCritRate()
+    {
+        globalCritRate = baseCritRate * Mathf.Pow(1.2f,critRateBonus);
     }
 }

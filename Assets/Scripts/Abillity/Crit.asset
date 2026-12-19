@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25a50f5f6b41f9943b43bde2db7e9e04, type: 3}
-  m_Name: HideAndSeek
+  m_Name: Crit
   m_EditorClassIdentifier: Assembly-CSharp::AbillityScriptable
   abillityType: 2
-  abillityPowerDesc: 
+  abillityDesc: Critical clicks now have a 1.2x higher chance of happening
   state: {fileID: 11400000, guid: c075bccf596ead64f98909a66179016a, type: 2}
   particle: {fileID: 1514560169562270061, guid: 148c7e4df18144a4b9884252101f4197, type: 3}
   isInstantlyTriggered: 0
   stopsAllTweens: 0
-  currencyGained: 0
+  passiveAbillity: 0
   currencyModifier: 0
   baseCooldown: 0
   minTimeLimit: 0
+  alreadyTriggered: 1
