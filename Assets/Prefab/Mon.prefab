@@ -4983,6 +4983,7 @@ MonoBehaviour:
   root: {fileID: 0}
   sprite: {fileID: 0}
   particle: {fileID: 4275173406049099465}
+  critParticle: {fileID: 3595607762396104744, guid: 47c5c4d95c0e1184d8eaa289068432ab, type: 3}
   nickname: 
   hasAbillity: 0
   currencyIncrementStat: 0

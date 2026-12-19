@@ -20,5 +20,5 @@ MonoBehaviour:
   isInstantlyTriggered: 1
   stopsAllTweens: 1
   currencyModifier: 0
-  baseCooldown: 0
+  baseCooldown: 3
   minTimeLimit: 3

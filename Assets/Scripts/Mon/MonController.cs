@@ -14,12 +14,13 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     [SerializeField] private GameObject root;
     public GameObject sprite;
     [SerializeField] private GameObject particle;
+    [SerializeField] private GameObject critParticle;
 
     [Header("Stats")]
     public string nickname;
     public bool hasAbillity;
-    public int currencyIncrementStat;
-    public int currencyPerSecondStat;
+    public long currencyIncrementStat;
+    public long currencyPerSecondStat;
     public float abillityCooldownStat;
 
     [Header("Component Control")]
@@ -78,10 +79,18 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     }
 
     public void ClickAction() {
+        float crit = Random.Range(0, 100);
+
         if (clickCooldown < 0f){
 
             clickCooldown = initialClickCooldown;
-            CurrencyManager.instance.AddMoney(currencyIncrementStat);
+            if (crit >= MonsManager.instance.globalCritRate) { CurrencyManager.instance.AddMoney(currencyIncrementStat); }
+            else {
+                CurrencyManager.instance.AddMoney((long)Mathf.Ceil(currencyIncrementStat*1.5f));
+                Instantiate(critParticle,sprite.transform);
+                SFXManager.instance.playSFX(3);
+            }
+            
 
             SFXManager.instance.playSFX(0);
 

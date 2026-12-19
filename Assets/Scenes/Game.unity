@@ -2577,7 +2577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aaa5b2250e37aa418b1b84ff7d4a791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
-  money: 50000000000000
+  money: 0
   moneyText: {fileID: 333989364}
   mp: 0
   shakeModifier: 1.2
@@ -2762,6 +2762,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3126b7cc016de4748b943c1e0f752f44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsManager
+  globalCritRate: 8
   monMax: 7
   monLimit: 1
   monLimitCost: 500
@@ -4409,6 +4410,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 749b3f5694a57e64d921e369d8c50940, type: 3}
   - {fileID: 8300000, guid: b1c8fc6d4d360c64ab8b0e336d950439, type: 3}
   - {fileID: 8300000, guid: feb6e6fefe6b45f49960adba6682fa67, type: 3}
+  - {fileID: 8300000, guid: 8f0dfaee3e8ffcf478a85c5dbce711ba, type: 3}
   sfxSource: {fileID: 0}
   pitchOffset: 0.05
 --- !u!4 &1552970637

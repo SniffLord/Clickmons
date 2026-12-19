@@ -102,6 +102,7 @@ public class UIManager : MonoBehaviour
             selectedMon.hasAbillity = true;
 
             monAbillity.abillityScriptable = monUpgradeData.abillity;
+            monAbillity.initialAbillityCooldown = monUpgradeData.abillity.baseCooldown;
         }
         updateMonData();
     }

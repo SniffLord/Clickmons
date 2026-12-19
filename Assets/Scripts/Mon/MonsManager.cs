@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -6,6 +5,10 @@ public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
 
+    [Range(0f,100f)]
+    public float globalCritRate;
+
+    [Header("Mon Slots")]
     public int monMax;
     public int monLimit;
     public int monLimitCost;

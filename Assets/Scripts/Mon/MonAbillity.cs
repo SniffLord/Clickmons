@@ -6,7 +6,7 @@ public class MonAbillity : MonoBehaviour
 {
     public AbillityScriptable abillityScriptable;
     public bool isTicking=true;
-    [SerializeField] private float initialAbillityCooldown;
+    public float initialAbillityCooldown;
     [SerializeField] private float abillityCooldown;
 
     private MonBehavior monBehavior;
