@@ -16,7 +16,7 @@ public class AchievementEntry : MonoBehaviour
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI descText;
 
-    public enum AchievementType { money, unlockAbillity }
+    public enum AchievementType { money, unlockAbillity, critStreak, monSlots }
     public AchievementType type;
     public long condition; //multi-purpose
 

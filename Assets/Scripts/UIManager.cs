@@ -115,6 +115,8 @@ public class UIManager : MonoBehaviour
             monAbillity.abillityScriptable = monUpgradeData.abillity;
             monAbillity.initialAbillityCooldown = monUpgradeData.abillity.baseCooldown;
         }
+
+        AchievementManager.instance.checkAchievements(1);
         updateMonData();
     }
     public void upgradeCurrencyIncrement()

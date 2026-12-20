@@ -12,7 +12,7 @@ public class AchievementManager : MonoBehaviour
         instance = this;
     }
 
-    public void checkAchievements()
+    public void checkAchievements(int check, int origin = 0)
     {
         foreach(AchievementEntry ae in achievementEntries){
             switch (ae.type)
@@ -23,6 +23,19 @@ public class AchievementManager : MonoBehaviour
                     }
 
                     break;
+                case AchievementEntry.AchievementType.unlockAbillity:       
+                    if (check == 1) { ae.unlock(); }
+
+                    break;
+                case AchievementEntry.AchievementType.critStreak:
+                    if (check >= ae.condition&&origin==1) { ae.unlock(); }
+
+                    break;
+                case AchievementEntry.AchievementType.monSlots:
+                    if (check >= ae.condition && origin == 2) { ae.unlock(); }
+
+                    break;
+
             }
 
         }

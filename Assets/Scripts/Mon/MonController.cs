@@ -84,11 +84,20 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
         if (clickCooldown < 0f){
 
             clickCooldown = initialClickCooldown;
-            if (crit >= MonsManager.instance.globalCritRate) { CurrencyManager.instance.AddMoney(currencyIncrementStat); }
-            else {
+            if (crit >= MonsManager.instance.globalCritRate) {// regular ahh click
+                CurrencyManager.instance.AddMoney(currencyIncrementStat);
+
+                MonsManager.instance.critLastTime = false;
+                MonsManager.instance.checkCritStreak();
+            }
+            else {//Critical click
                 CurrencyManager.instance.AddMoney((long)Mathf.Ceil(currencyIncrementStat*2f));
                 Instantiate(critParticle,sprite.transform);
                 SFXManager.instance.playSFX(3);
+
+                MonsManager.instance.critLastTime = true;
+                MonsManager.instance.checkCritStreak();
+
             }
             
 

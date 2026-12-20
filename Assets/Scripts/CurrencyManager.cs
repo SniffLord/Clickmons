@@ -37,7 +37,7 @@ public class CurrencyManager : MonoBehaviour
             .Append(moneyText.gameObject.transform.DOScaleY(1f, Random.Range(0.05f, 0.1f)));
 
         //Check for achievements
-        AchievementManager.instance.checkAchievements();
+        AchievementManager.instance.checkAchievements(0);
     }
 
     public bool ReduceMoney(int ammount)

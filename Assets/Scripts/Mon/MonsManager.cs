@@ -5,11 +5,15 @@ public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
 
+    [Header("Crit")]
     [Range(0f, 100f)]
     public float baseCritRate;
     [Range(0f, 100f)]
     public float globalCritRate;
     public int critRateBonus;
+    public int critStreak;
+    public bool critLastTime;
+
 
     [Header("Mon Slots")]
     public int monMax;
@@ -23,7 +27,7 @@ public class MonsManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
-        baseCritRate = globalCritRate;
+        globalCritRate = baseCritRate;
     }
     public void setMonCollisions(bool toggle)
     {
@@ -50,11 +54,14 @@ public class MonsManager : MonoBehaviour
     {
         updateCost();
 
-        if (monLimit >= monMax) { return; }
+        if (monLimit >= monMax) { AchievementManager.instance.checkAchievements(monLimit); return; }
         if (CurrencyManager.instance.ReduceMoney(cost))
         {
             monLimit++;
+            AchievementManager.instance.checkAchievements(monLimit,2);
         }
+
+        
     }
     public void updateCost()
     {
@@ -63,5 +70,13 @@ public class MonsManager : MonoBehaviour
     public void boostCritRate()
     {
         globalCritRate = baseCritRate * Mathf.Pow(1.2f,critRateBonus);
+    }
+
+    public void checkCritStreak()
+    {
+        if (critLastTime) { critStreak++; }
+        else { critStreak = 0; }
+
+        AchievementManager.instance.checkAchievements(critStreak,1);
     }
 }
