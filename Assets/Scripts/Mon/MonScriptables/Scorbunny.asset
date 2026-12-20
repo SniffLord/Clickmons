@@ -24,7 +24,7 @@ MonoBehaviour:
     upgradeScale: 1
   - type: 1
     costBase: 21
-    costScale: 1.1
+    costScale: 1.5
     upgradeBase: 0
     upgradeScale: -1
   baseCurrencyIncrement: 1

@@ -19,7 +19,7 @@ MonoBehaviour:
   upgradables:
   - type: 0
     costBase: 10
-    costScale: 1.2
+    costScale: 1.6
     upgradeBase: 0
     upgradeScale: 0
   - type: 1
