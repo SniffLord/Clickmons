@@ -35,6 +35,9 @@ public class CurrencyManager : MonoBehaviour
         clickSeq = DOTween.Sequence();
         clickSeq.Append(moneyText.gameObject.transform.DOScaleY(shakeModifier, Random.Range(0.05f, 0.15f)))
             .Append(moneyText.gameObject.transform.DOScaleY(1f, Random.Range(0.05f, 0.1f)));
+
+        //Check for achievements
+        AchievementManager.instance.checkAchievements();
     }
 
     public bool ReduceMoney(int ammount)
