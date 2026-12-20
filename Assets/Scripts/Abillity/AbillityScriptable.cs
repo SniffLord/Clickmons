@@ -12,7 +12,8 @@ public class AbillityScriptable : ScriptableObject
     {
         CurrencyGain,
         CurrencyModify,
-        CritRate
+        CritRate,
+        CPSCrit
     }
 
     [SerializeField] private AbillityType abillityType;
@@ -26,7 +27,7 @@ public class AbillityScriptable : ScriptableObject
     [Header("Proc Settings")]
     public bool isInstantlyTriggered;
     public bool stopsAllTweens;
-    public bool passiveAbillity;
+    public bool hasTriggerSound;
 
 
     [Header("Currency Modifier Config")]
@@ -42,7 +43,8 @@ public class AbillityScriptable : ScriptableObject
     {
         var monController = monBehavior.monController;
         var monTransform = monController.sprite.transform;
-        monBehavior.transform.DOKill(false);
+
+        if (stopsAllTweens) { monBehavior.transform.DOKill(false); }
 
         if (particle != null) { Instantiate(particle, monTransform); }
 
@@ -78,9 +80,24 @@ public class AbillityScriptable : ScriptableObject
 
                     MonsManager.instance.boostCritRate();
                 }
-                break; 
-        }
 
+                break;
+            case AbillityType.CPSCrit:
+                if (alreadyTriggered)
+                {
+                    //Update critRate every few seconds
+                    Debug.Log("updated cpscrit");
+                    monController.cpsCritRate = MonsManager.instance.globalCritRate;
+                }
+                else
+                {
+                    Debug.Log("boostcrit");
+                    monController.cpsCritRate = MonsManager.instance.globalCritRate;
+                    alreadyTriggered = true;
+                }
+                break;
+        }
+        if (hasTriggerSound) { SFXManager.instance.playSFX(1); }
         yield return new WaitForSeconds(0.1f);
         yield return monTransform.DOLocalMove(Vector3.zero, 1f);
         yield return monTransform.DOScale(1f, 1f);

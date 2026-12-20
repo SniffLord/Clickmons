@@ -30,8 +30,6 @@ public class MonAbillity : MonoBehaviour
 
             abillityCooldown = initialAbillityCooldown;
             isTicking = false;
-
-            SFXManager.instance.playSFX(1);
             
 
         }

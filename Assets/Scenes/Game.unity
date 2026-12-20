@@ -12593,6 +12593,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 338668512962837295, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 338668512962837295, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: abillityScriptable
       value: 
       objectReference: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
@@ -12608,6 +12612,10 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1779901798281168133, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 25fe5863297b7bb40ac3fe2bc272be79, type: 3}
     - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -12663,7 +12671,7 @@ PrefabInstance:
     - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: monScriptable
       value: 
-      objectReference: {fileID: 11400000, guid: 6c09d4d4dcc7ea04daadb829992b7ce6, type: 2}
+      objectReference: {fileID: 11400000, guid: 31999c7d715d48246850551d29b4ede9, type: 2}
     - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: initialClickCooldown
       value: 0.002

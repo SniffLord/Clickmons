@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a32abc113714a144b9ea99e1cb425bb, type: 3}
+  m_Name: Gimmighoul
+  m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
+  sprite: {fileID: 6172674789429679562, guid: 37129ebe21617b240a283999094fc489, type: 3}
+  abillity: {fileID: 11400000, guid: 5f886d9f63a5c9d4bae22adb82ba77e6, type: 2}
+  abillityCost: 60
+  monCost: 140
+  upgradables:
+  - type: 0
+    costBase: 8
+    costScale: 1.5
+    upgradeBase: 1
+    upgradeScale: 1
+  - type: 1
+    costBase: 18
+    costScale: 1.5
+    upgradeBase: 0
+    upgradeScale: -1
+  baseCurrencyIncrement: 1
+  baseCurrencyPerSecond: 0
+  baseAbillityCooldown: 0

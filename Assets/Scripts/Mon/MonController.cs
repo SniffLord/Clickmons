@@ -20,6 +20,7 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     public string nickname;
     public bool hasAbillity;
     public long currencyIncrementStat;
+    public float cpsCritRate;
     public long currencyPerSecondStat;
     public float abillityCooldownStat;
 
@@ -34,6 +35,8 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     [Header("Upgrade Tracker")]
     public int[] upgradeCounts;
 
+    float random;
+
     void Start()
     {
         sprite = gameObject.transform.GetChild(0).gameObject;
@@ -47,6 +50,7 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
         sr.sprite = monScriptable.sprite;
 
         currencyIncrementStat = monScriptable.baseCurrencyIncrement;
+        cpsCritRate = 0;
 
         if (nickname == string.Empty) { nickname = monScriptable.name; }
 
@@ -56,13 +60,24 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     // Update is called once per frame
     void Update()
     {
+        random = Random.Range(1f, 100f);
+
         clickCooldown -= Time.deltaTime;
         cpsTick -= Time.deltaTime;
         monAbillity.enabled = hasAbillity;
 
+
         if (cpsTick < 0) {
             cpsTick = 1f;
-            if (currencyPerSecondStat > 0) { CurrencyManager.instance.AddMoney(currencyPerSecondStat); }
+            if (currencyPerSecondStat > 0)
+            {
+                if (random >= cpsCritRate)
+                {
+                    CurrencyManager.instance.AddMoney(currencyPerSecondStat);
+                }
+                else { CurrencyManager.instance.AddMoney(currencyPerSecondStat*2); SFXManager.instance.playSFX(3); }
+                ;
+            }
         }
 
     }
