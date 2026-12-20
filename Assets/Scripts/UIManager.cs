@@ -140,11 +140,13 @@ public class UIManager : MonoBehaviour
     {
         var upgradeButtonText = upgradeButtons[1].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         var monUpgradeData = selectedMon.monScriptable;
+        int upgradeIncrement = Mathf.RoundToInt(selectedMon.upgradeCounts[1]/10);
+        if (upgradeIncrement == 0) { upgradeIncrement = 1; }
 
         int cost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
         if (CurrencyManager.instance.ReduceMoney(cost))
         {
-            selectedMon.currencyPerSecondStat += 1;
+            selectedMon.currencyPerSecondStat += upgradeIncrement;
             selectedMon.upgradeCounts[1]++;
             cost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
         }
