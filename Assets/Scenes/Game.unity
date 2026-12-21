@@ -2657,6 +2657,7 @@ Transform:
   - {fileID: 2001828879}
   - {fileID: 1086823444}
   - {fileID: 326605472}
+  - {fileID: 1462691721}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &486417560
@@ -9034,6 +9035,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1462430718}
   m_CullTransparentMesh: 1
+--- !u!1 &1462691720
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1462691721}
+  - component: {fileID: 1462691722}
+  m_Layer: 0
+  m_Name: SaveLoadManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1462691721
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462691720}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 485771550}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1462691722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462691720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1600fb610b73c6459485a092bdd5930, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveLoadManager
+  mons:
+  - {fileID: 11400000, guid: 6c09d4d4dcc7ea04daadb829992b7ce6, type: 2}
+  - {fileID: 11400000, guid: 6d5a73a1b9b5c734d80055ecb63a5400, type: 2}
+  - {fileID: 11400000, guid: 0c1e8ac6dc1b5d84ea292991c4ea94a4, type: 2}
+  - {fileID: 11400000, guid: 31999c7d715d48246850551d29b4ede9, type: 2}
+  currencyManager: {fileID: 997742391}
+  monsManager: {fileID: 1086823443}
+  achievementManager: {fileID: 326605473}
 --- !u!1 &1524279768
 GameObject:
   m_ObjectHideFlags: 0

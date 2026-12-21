@@ -1,4 +1,6 @@
 using JetBrains.Annotations;
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -33,7 +35,7 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
     private float cpsTick = 1f;
 
     [Header("Upgrade Tracker")]
-    public int[] upgradeCounts;
+    public List<int> upgradeCounts;
 
     float random;
 
