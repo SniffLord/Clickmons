@@ -131,7 +131,6 @@ public class UIManager : MonoBehaviour
             selectedMon.currencyIncrementStat += upgradeIncrement;
             selectedMon.upgradeCounts[0]++;
             cost = Mathf.RoundToInt(monUpgradeData.upgradables[0].costBase * math.pow(monUpgradeData.upgradables[0].costScale, selectedMon.upgradeCounts[0]));
-            Debug.Log(cost);
         }
         upgradeButtonText.text = "Money/Click" + " ($" + CurrencyManager.instance.moneyShortened((long)cost) + ")";
         updateMonData();

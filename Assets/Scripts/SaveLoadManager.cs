@@ -11,7 +11,10 @@ using File = System.IO.File;
     public int monIndex;
     public string nickname;
     public bool hasAbillity;
+
     public List<int> upgradeCounts;
+    public long currencyIncrementStat;
+    public long currencyPerSecondStat;
 }  
 
 [Serializable] public struct SaveData{
@@ -31,6 +34,9 @@ public class SaveLoadManager : MonoBehaviour
     public MonsManager monsManager;
     public AchievementManager achievementManager;
 
+    [Header("View")]
+    public SaveData save;
+
     [ContextMenu("Save")]
     public void Save()
     {
@@ -49,6 +55,8 @@ public class SaveLoadManager : MonoBehaviour
             monData.nickname = mon.nickname;
             monData.upgradeCounts = mon.upgradeCounts;
             monData.hasAbillity = mon.hasAbillity;
+            monData.currencyIncrementStat = mon.currencyIncrementStat;
+            monData.currencyPerSecondStat = mon.currencyPerSecondStat;
 
             saveData.mons.Add(monData);
         }
@@ -59,7 +67,7 @@ public class SaveLoadManager : MonoBehaviour
         }
 
         File.WriteAllText(SavePath(),JsonUtility.ToJson(saveData));
-        Debug.Log(SavePath());
+        save = saveData;
     }
 
     [ContextMenu("Load")]
@@ -69,6 +77,29 @@ public class SaveLoadManager : MonoBehaviour
 
         SaveData saveData = JsonUtility.FromJson<SaveData>(saveDataRaw);
         
+        //Load currencyManager save
+        currencyManager.money = saveData.money;
+
+        //Load achievements data
+        for (int i = 0; i<saveData.achievements.Count;i++){
+            achievementManager.achievementEntries[i].unlock();
+        }
+
+        ////Load monsManager data
+        //Mon Slots
+        monsManager.monLimit = saveData.monSlots;
+
+        //Mon Objects (kill everyone and recreate exact clones of them)
+        foreach(MonController mon in monsManager.Mons) { Destroy(mon.gameObject);}
+        monsManager.Mons.Clear();
+        foreach (monSaveData mon in saveData.mons)
+        {
+            MonScriptable monScriptable = mons[mon.monIndex];
+
+            monsManager.loadMon(monScriptable, mon.nickname,mon.upgradeCounts,mon.currencyIncrementStat,mon.currencyPerSecondStat);
+        }
+
+        save = saveData;
     }
 
     string SavePath(){

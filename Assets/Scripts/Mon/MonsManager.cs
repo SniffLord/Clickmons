@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using System.Linq;
 public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
@@ -28,12 +29,28 @@ public class MonsManager : MonoBehaviour
     {
         instance = this;
         globalCritRate = baseCritRate;
+
+        //Fill with existing mons
+        initializeMonsList();
+       
     }
     public void setMonCollisions(bool toggle)
     {
         foreach(MonController mon in Mons)
         {
             mon.collision.enabled = toggle;
+        }
+    }
+
+    [ContextMenu("Initialize Mons List")]
+    public void initializeMonsList()
+    {
+        MonController[] activeMons = FindObjectsByType<MonController>(FindObjectsSortMode.None);
+
+        Mons.Clear();
+        foreach(MonController mon in activeMons)
+        {
+            Mons.Add(mon);
         }
     }
     public void buyMon(MonScriptable mon)
@@ -78,5 +95,20 @@ public class MonsManager : MonoBehaviour
         else { critStreak = 0; }
 
         AchievementManager.instance.checkAchievements(critStreak,1);
+    }
+    public void loadMon(MonScriptable mon,string nickname, List<int> upgradeCounts, long currencyIncrementStat, long currencyPerSecondStat){
+        GameObject monObject = baseMon;
+        MonController monController = monObject.GetComponent<MonController>();
+
+        monController.nickname = nickname;
+        monController.monScriptable = mon;
+        monController.upgradeCounts = upgradeCounts;
+        monController.currencyIncrementStat = currencyIncrementStat;
+        monController.currencyPerSecondStat = currencyPerSecondStat;
+ 
+        //Spawn object
+        GameObject spawnedMon = Instantiate(monObject, Vector3.zero, Quaternion.identity);
+        Mons.Add(spawnedMon.GetComponent<MonController>());
+
     }
 }

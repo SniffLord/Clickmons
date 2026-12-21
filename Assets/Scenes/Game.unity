@@ -3104,7 +3104,7 @@ MonoBehaviour:
   title: Getting Started
   img: {fileID: 0}
   description: Get your first dollar.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 1299903238}
   titleText: {fileID: 859051425}
   descText: {fileID: 552693559}
@@ -3343,7 +3343,7 @@ MonoBehaviour:
   description: 'Have atleast $100.
 
 '
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 898266272}
   titleText: {fileID: 2044343571}
   descText: {fileID: 1129803205}
@@ -5280,7 +5280,7 @@ MonoBehaviour:
   title: New Space for New Friends
   img: {fileID: 0}
   description: Buy a mon slot.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 1603498228}
   titleText: {fileID: 849631452}
   descText: {fileID: 1344428955}
@@ -5461,17 +5461,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 978325118}
   m_CullTransparentMesh: 1
---- !u!114 &991941952 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
-  m_PrefabInstance: {fileID: 7640293071763655232}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 293c1486723dda745ba1484f39d73cbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &993025155
 GameObject:
   m_ObjectHideFlags: 0
@@ -5638,7 +5627,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aaa5b2250e37aa418b1b84ff7d4a791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
-  money: 123123213
+  money: 52435427002
   moneyText: {fileID: 333989364}
   mp: 0
   shakeModifier: 1.2
@@ -6056,11 +6045,10 @@ MonoBehaviour:
   critStreak: 0
   critLastTime: 0
   monMax: 7
-  monLimit: 1
+  monLimit: 7
   monLimitCost: 500
   monLimitCostScale: 1.25
-  Mons:
-  - {fileID: 991941952}
+  Mons: []
   baseMon: {fileID: 6222248691433299143, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
   cost: 0
 --- !u!4 &1086823444
@@ -7548,7 +7536,7 @@ MonoBehaviour:
   title: 32-Bit Limit
   img: {fileID: 0}
   description: Have atleast $2,147,483,647.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 1685942383}
   titleText: {fileID: 1328884062}
   descText: {fileID: 87728965}
@@ -8077,7 +8065,7 @@ MonoBehaviour:
   title: Overpopulation
   img: {fileID: 0}
   description: Buy the maximum ammount of mon slots.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 486417562}
   titleText: {fileID: 193805612}
   descText: {fileID: 1462430720}
@@ -9087,6 +9075,29 @@ MonoBehaviour:
   currencyManager: {fileID: 997742391}
   monsManager: {fileID: 1086823443}
   achievementManager: {fileID: 326605473}
+  save:
+    money: 52435427002
+    mons:
+    - monIndex: 3
+      nickname: jwe
+      hasAbillity: 0
+      upgradeCounts: 0000000000000000
+      currencyIncrementStat: 1
+      currencyPerSecondStat: 0
+    - monIndex: 2
+      nickname: wedd
+      hasAbillity: 1
+      upgradeCounts: 0100000002000000
+      currencyIncrementStat: 1
+      currencyPerSecondStat: 2
+    - monIndex: 0
+      nickname: buny
+      hasAbillity: 0
+      upgradeCounts: 0100000002000000
+      currencyIncrementStat: 1
+      currencyPerSecondStat: 2
+    achievements: 0101010101010000000101
+    monSlots: 7
 --- !u!1 &1524279768
 GameObject:
   m_ObjectHideFlags: 0
@@ -9568,7 +9579,7 @@ MonoBehaviour:
   description: 'Have atleast $2000.
 
 '
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 327938808}
   titleText: {fileID: 1992925153}
   descText: {fileID: 1970103718}
@@ -12203,7 +12214,7 @@ MonoBehaviour:
   title: Power Up
   img: {fileID: 0}
   description: Unlock an abillity for the first time.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 1166539009}
   titleText: {fileID: 803858250}
   descText: {fileID: 525758769}
@@ -12440,7 +12451,7 @@ MonoBehaviour:
   title: Surpass Tuvalu
   img: {fileID: 0}
   description: Have more money than Tuvalu's GDP in 2025.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 1376187430}
   titleText: {fileID: 1560013719}
   descText: {fileID: 1524279770}
@@ -13223,6 +13234,10 @@ PrefabInstance:
       value: ClickParticles
       objectReference: {fileID: 0}
     - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: nickname
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: hasAbillity
       value: 0
       objectReference: {fileID: 0}
@@ -13235,8 +13250,24 @@ PrefabInstance:
       value: 0.002
       objectReference: {fileID: 0}
     - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: currencyIncrementStat
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: currencyPerSecondStat
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: upgradeCounts.Array.size
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: 'upgradeCounts.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: 'upgradeCounts.Array.data[1]'
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6222248691433299143, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: m_Name

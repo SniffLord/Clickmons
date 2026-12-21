@@ -4977,7 +4977,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 293c1486723dda745ba1484f39d73cbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monScriptable: {fileID: 11400000, guid: 6d5a73a1b9b5c734d80055ecb63a5400, type: 2}
+  monScriptable: {fileID: 11400000, guid: 6c09d4d4dcc7ea04daadb829992b7ce6, type: 2}
   clickCooldown: 0
   initialClickCooldown: 0.001
   root: {fileID: 0}
@@ -4986,13 +4986,14 @@ MonoBehaviour:
   critParticle: {fileID: 3595607762396104744, guid: 47c5c4d95c0e1184d8eaa289068432ab, type: 3}
   nickname: 
   hasAbillity: 0
-  currencyIncrementStat: 0
-  currencyPerSecondStat: 0
+  currencyIncrementStat: 2
+  cpsCritRate: 0
+  currencyPerSecondStat: 2
   abillityCooldownStat: 0
   collision: {fileID: 0}
   sr: {fileID: 0}
   monAbillity: {fileID: 0}
-  upgradeCounts: 0000000000000000
+  upgradeCounts: 0100000002000000
 --- !u!114 &1883307215124531499
 MonoBehaviour:
   m_ObjectHideFlags: 0

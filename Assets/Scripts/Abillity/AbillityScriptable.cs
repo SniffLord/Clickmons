@@ -61,7 +61,6 @@ public class AbillityScriptable : ScriptableObject
                 float percent = UnityEngine.Random.Range(1f, 3f);
 
                 yield return monTransform.DOScaleY(0.2f,1f);
-                Debug.Log((long)Mathf.Ceil(CurrencyManager.instance.money * (percent / 100f)));
                 CurrencyManager.instance.AddMoney((long)Mathf.Ceil(CurrencyManager.instance.money * (percent/100f)));
 
                 break;
@@ -70,11 +69,9 @@ public class AbillityScriptable : ScriptableObject
                 if (alreadyTriggered)
                 {
                     //Do nothing
-                    Debug.Log("alr boost");
                 }
                 else
                 {
-                    Debug.Log("boostcrit");
                     MonsManager.instance.critRateBonus++;
                     alreadyTriggered=true;
 
@@ -86,12 +83,10 @@ public class AbillityScriptable : ScriptableObject
                 if (alreadyTriggered)
                 {
                     //Update critRate every few seconds
-                    Debug.Log("updated cpscrit");
                     monController.cpsCritRate = MonsManager.instance.globalCritRate;
                 }
                 else
                 {
-                    Debug.Log("boostcrit");
                     monController.cpsCritRate = MonsManager.instance.globalCritRate;
                     alreadyTriggered = true;
                 }
