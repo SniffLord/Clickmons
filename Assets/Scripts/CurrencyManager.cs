@@ -40,7 +40,7 @@ public class CurrencyManager : MonoBehaviour
         AchievementManager.instance.checkAchievements(0);
     }
 
-    public bool ReduceMoney(int ammount)
+    public bool ReduceMoney(long ammount)
     {
         if (money - (long)ammount >= 0 )
         {

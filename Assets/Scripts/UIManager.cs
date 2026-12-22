@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
 {
     public static UIManager instance;
     [SerializeField] private float fadeTime;
+    [SerializeField] private TMP_FontAsset fontAsset;
 
     [Header("Shop Tab")]
     public CanvasGroup shopTab;
@@ -31,9 +32,18 @@ public class UIManager : MonoBehaviour
     public Color[] colors;
 
     [SerializeField] private CanvasGroup activeTab;
+    private TextMeshProUGUI[] TMPs;
+
+    [ContextMenu("Set Font")]
     private void Awake()
     {
         instance = this;
+
+        TMPs = FindObjectsByType<TextMeshProUGUI>(FindObjectsSortMode.None);
+        foreach(TextMeshProUGUI tmp in TMPs)
+        {
+            tmp.font = fontAsset;
+        }
     }
 
     public void openTab(CanvasGroup cg)
@@ -63,8 +73,8 @@ public class UIManager : MonoBehaviour
     public void updateMonData()
     {
         var monUpgradeData = selectedMon.monScriptable;
-        int cost = calculateCost(0);
-        int otherCost = calculateCost(1);
+        long cost = calculateCost(0);
+        long otherCost = calculateCost(1);
         int abillityCost = monUpgradeData.abillityCost;
 
         updateUpgradeButtonText(0, "Money/Click", cost);
@@ -126,11 +136,11 @@ public class UIManager : MonoBehaviour
         int upgradeIncrement = Mathf.RoundToInt(selectedMon.upgradeCounts[0] / 10);
         if (upgradeIncrement == 0) { upgradeIncrement = 1; }
 
-        int cost = Mathf.RoundToInt(monUpgradeData.upgradables[0].costBase * math.pow(monUpgradeData.upgradables[0].costScale, selectedMon.upgradeCounts[0]));
+        long cost = calculateCost(0);
         if (CurrencyManager.instance.ReduceMoney(cost)) {
             selectedMon.currencyIncrementStat += upgradeIncrement;
             selectedMon.upgradeCounts[0]++;
-            cost = Mathf.RoundToInt(monUpgradeData.upgradables[0].costBase * math.pow(monUpgradeData.upgradables[0].costScale, selectedMon.upgradeCounts[0]));
+            cost = calculateCost(0);
         }
         upgradeButtonText.text = "Money/Click" + " ($" + CurrencyManager.instance.moneyShortened((long)cost) + ")";
         updateMonData();
@@ -142,25 +152,25 @@ public class UIManager : MonoBehaviour
         int upgradeIncrement = Mathf.RoundToInt(selectedMon.upgradeCounts[1]/10);
         if (upgradeIncrement == 0) { upgradeIncrement = 1; }
 
-        int cost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
+        long cost = calculateCost(1);
         if (CurrencyManager.instance.ReduceMoney(cost))
         {
             selectedMon.currencyPerSecondStat += upgradeIncrement;
             selectedMon.upgradeCounts[1]++;
-            cost = Mathf.RoundToInt(monUpgradeData.upgradables[1].costBase * math.pow(monUpgradeData.upgradables[1].costScale, selectedMon.upgradeCounts[1]));
+            cost = calculateCost(1);
         }
         upgradeButtonText.text = "Money/Second" + " ($" + CurrencyManager.instance.moneyShortened(cost) + ")";
         updateMonData();
     }
-    int calculateCost(int index)
+    long calculateCost(int index)
     {
-        int result;
+        long result;
         var monUpgradeData = selectedMon.monScriptable;
 
-        result = Mathf.RoundToInt(monUpgradeData.upgradables[index].costBase * math.pow(monUpgradeData.upgradables[index].costScale, selectedMon.upgradeCounts[index]));
+        result = (long)Mathf.Round(monUpgradeData.upgradables[index].costBase * math.pow(monUpgradeData.upgradables[index].costScale, selectedMon.upgradeCounts[index]));
         return result;
     }
-    void updateUpgradeButtonText(int index,string baseText,int cost)
+    void updateUpgradeButtonText(int index,string baseText,long cost)
     {
         string txt;
         var UpgradeButtonText = upgradeButtons[index].gameObject.GetComponentInChildren<TextMeshProUGUI>();
