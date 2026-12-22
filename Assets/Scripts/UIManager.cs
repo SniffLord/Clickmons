@@ -1,11 +1,10 @@
 using UnityEngine;
 using DG.Tweening;
 using TMPro;
-using JetBrains.Annotations;
-using Unity.VisualScripting;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using System.Collections;
 
 public class UIManager : MonoBehaviour
 {
@@ -27,12 +26,16 @@ public class UIManager : MonoBehaviour
     [Header("Upgrade Buttons")]
     public List<GameObject> upgradeButtons;
 
-    [Header("Achievemnts")]
+    [Header("Achievements")]
     public TextMeshProUGUI AchievementButton; //The text is controlled, not the button
     public Color[] colors;
 
+    [Header("Pause Menu")]
+    public CanvasGroup pauseMenu;
+
     [SerializeField] private CanvasGroup activeTab;
     private TextMeshProUGUI[] TMPs;
+    private bool IsPaused;
 
     [ContextMenu("Set Font")]
     private void Awake()
@@ -56,16 +59,27 @@ public class UIManager : MonoBehaviour
 
         cg.interactable = true;
         cg.blocksRaycasts = true;
-        cg.DOFade(1f, fadeTime);
+        StartCoroutine(fade(cg, fadeTime,1f));
     }
-
+    public void pause() {
+        IsPaused = true;
+        openTab(pauseMenu);
+    }
+    IEnumerator fade(CanvasGroup cg, float fadeTime, float endVal)
+    {
+        yield return cg.DOFade(endVal, fadeTime).WaitForCompletion();
+        if (IsPaused) { yield return Time.timeScale = 0; }
+    }
     public void closeTab(CanvasGroup cg)
     {
+        IsPaused = false;
+        Time.timeScale = 1;
         MonsManager.instance.setMonCollisions(true);
 
-        cg.DOFade(0f, fadeTime);
         cg.blocksRaycasts = false;
         cg.interactable = false;
+
+        StartCoroutine(fade(cg, fadeTime, 0f));
 
         activeTab = null;
     }
