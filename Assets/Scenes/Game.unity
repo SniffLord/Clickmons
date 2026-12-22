@@ -2430,7 +2430,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 364387569}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1462691722}
+        m_TargetAssemblyTypeName: SaveLoadManager, Assembly-CSharp
+        m_MethodName: Save
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &364387569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6369,7 +6381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aaa5b2250e37aa418b1b84ff7d4a791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
-  money: 52435427002
+  money: 1000000
   moneyText: {fileID: 333989364}
   mp: 0
   shakeModifier: 1.2
@@ -6558,8 +6570,8 @@ RectTransform:
   m_Children:
   - {fileID: 1238989452}
   - {fileID: 1262898553}
-  - {fileID: 1722963320}
   - {fileID: 1346171327}
+  - {fileID: 1722963320}
   - {fileID: 304495621}
   m_Father: {fileID: 2138271307}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6789,7 +6801,7 @@ MonoBehaviour:
   monMax: 7
   monLimit: 1
   monLimitCost: 500
-  monLimitCostScale: 1.25
+  monLimitCostScale: 1.5
   Mons: []
   baseMon: {fileID: 6222248691433299143, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
   cost: 0
@@ -6982,7 +6994,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1103655338}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1462691722}
+        m_TargetAssemblyTypeName: SaveLoadManager, Assembly-CSharp
+        m_MethodName: Load
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1103655338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9629,7 +9653,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1407144412}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0

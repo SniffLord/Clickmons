@@ -15,7 +15,7 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 37129ebe21617b240a283999094fc489, type: 3}
   abillity: {fileID: 11400000, guid: 5f886d9f63a5c9d4bae22adb82ba77e6, type: 2}
   abillityCost: 90
-  monCost: 140
+  monCost: 1400
   upgradables:
   - type: 0
     costBase: 20

@@ -28,7 +28,7 @@ public class ShopEntry : MonoBehaviour
         if (entryType == shopEntryType.Mon)
         {
             image.sprite = mon.sprite;
-            titleText.text = mon.name + " ($" + price + ")";
+            titleText.text = mon.name + " ($" + mon.monCost + ")";
             descText.text = description;
         }
         else if (entryType == shopEntryType.MonLimit)
