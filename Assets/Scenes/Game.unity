@@ -1470,7 +1470,7 @@ MonoBehaviour:
   title: Eventually
   img: {fileID: 0}
   description: Get a critical click five times in arow.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 1951685237}
   titleText: {fileID: 433810936}
   descText: {fileID: 33960711}
@@ -2537,7 +2537,7 @@ MonoBehaviour:
   title: Lucky You
   img: {fileID: 0}
   description: Get a critical click once.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 733021505}
   titleText: {fileID: 1421901786}
   descText: {fileID: 2012195102}
@@ -4078,7 +4078,7 @@ MonoBehaviour:
   title: Lucky Streak
   img: {fileID: 0}
   description: Get a critical click twice in arow.
-  unlocked: 0
+  unlocked: 1
   image: {fileID: 674952835}
   titleText: {fileID: 2129378543}
   descText: {fileID: 1008587335}
@@ -6381,7 +6381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aaa5b2250e37aa418b1b84ff7d4a791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
-  money: 1000000
+  money: 172380
   moneyText: {fileID: 333989364}
   mp: 0
   shakeModifier: 1.2
@@ -6998,6 +6998,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1462691722}
         m_TargetAssemblyTypeName: SaveLoadManager, Assembly-CSharp
         m_MethodName: Load
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1238989453}
+        m_TargetAssemblyTypeName: ShopEntry, Assembly-CSharp
+        m_MethodName: updateMonLimitEntry
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

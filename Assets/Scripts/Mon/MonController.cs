@@ -51,7 +51,6 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
         sr = sprite.GetComponent<SpriteRenderer>();
         sr.sprite = monScriptable.sprite;
 
-        currencyIncrementStat = monScriptable.baseCurrencyIncrement;
         cpsCritRate = 0;
 
         if (nickname == string.Empty) { nickname = monScriptable.name; }

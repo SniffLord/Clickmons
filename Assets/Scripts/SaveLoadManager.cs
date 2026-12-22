@@ -15,6 +15,8 @@ using File = System.IO.File;
     public List<int> upgradeCounts;
     public long currencyIncrementStat;
     public long currencyPerSecondStat;
+
+    public Vector2 position;
 }  
 
 [Serializable] public struct SaveData{
@@ -57,6 +59,7 @@ public class SaveLoadManager : MonoBehaviour
             monData.hasAbillity = mon.hasAbillity;
             monData.currencyIncrementStat = mon.currencyIncrementStat;
             monData.currencyPerSecondStat = mon.currencyPerSecondStat;
+            monData.position = mon.transform.position;
 
             saveData.mons.Add(monData);
         }
@@ -96,7 +99,7 @@ public class SaveLoadManager : MonoBehaviour
         {
             MonScriptable monScriptable = mons[mon.monIndex];
 
-            monsManager.loadMon(monScriptable, mon.nickname,mon.upgradeCounts,mon.currencyIncrementStat,mon.currencyPerSecondStat);
+            monsManager.loadMon(monScriptable, mon.nickname,mon.upgradeCounts,mon.currencyIncrementStat,mon.currencyPerSecondStat,mon.hasAbillity,mon.position);
         }
 
         save = saveData;

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using System.Linq;
+using Mono.Cecil.Cil;
 public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
@@ -96,18 +97,23 @@ public class MonsManager : MonoBehaviour
 
         AchievementManager.instance.checkAchievements(critStreak,1);
     }
-    public void loadMon(MonScriptable mon,string nickname, List<int> upgradeCounts, long currencyIncrementStat, long currencyPerSecondStat){
+    public void loadMon(MonScriptable mon,string nickname, List<int> upgradeCounts, long currencyIncrementStat, long currencyPerSecondStat,bool hasAbillity,Vector2 pos){
         GameObject monObject = baseMon;
         MonController monController = monObject.GetComponent<MonController>();
+        MonAbillity monAbillity = monObject.GetComponent<MonAbillity>();
 
         monController.nickname = nickname;
         monController.monScriptable = mon;
+        monController.hasAbillity = hasAbillity;
         monController.upgradeCounts = upgradeCounts;
         monController.currencyIncrementStat = currencyIncrementStat;
         monController.currencyPerSecondStat = currencyPerSecondStat;
+
+        //Prepare abillity
+        monAbillity.abillityScriptable = mon.abillity;
  
         //Spawn object
-        GameObject spawnedMon = Instantiate(monObject, Vector3.zero, Quaternion.identity);
+        GameObject spawnedMon = Instantiate(monObject, pos, Quaternion.identity);
         Mons.Add(spawnedMon.GetComponent<MonController>());
 
     }
