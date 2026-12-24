@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using Unity.Mathematics;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
 {
@@ -32,6 +33,7 @@ public class UIManager : MonoBehaviour
 
     [Header("Pause Menu")]
     public CanvasGroup pauseMenu;
+    public Image fader;
 
     [SerializeField] private CanvasGroup activeTab;
     private TextMeshProUGUI[] TMPs;
@@ -42,11 +44,14 @@ public class UIManager : MonoBehaviour
     {
         instance = this;
 
-        TMPs = FindObjectsByType<TextMeshProUGUI>(FindObjectsSortMode.None);
-        foreach(TextMeshProUGUI tmp in TMPs)
-        {
-            tmp.font = fontAsset;
-        }
+        //TMPs = FindObjectsByType<TextMeshProUGUI>(FindObjectsSortMode.None);
+        //foreach(TextMeshProUGUI tmp in TMPs)
+        //{
+        //    tmp.font = fontAsset;
+        //}
+
+        fader.DOFade(0f, 1f).SetUpdate(true);
+        fader.raycastTarget = false;
     }
 
     public void openTab(CanvasGroup cg)
@@ -67,7 +72,7 @@ public class UIManager : MonoBehaviour
     }
     IEnumerator fade(CanvasGroup cg, float fadeTime, float endVal)
     {
-        yield return cg.DOFade(endVal, fadeTime).WaitForCompletion();
+        yield return cg.DOFade(endVal, fadeTime).SetUpdate(true).WaitForCompletion();
         if (IsPaused) { yield return Time.timeScale = 0; }
     }
     public void closeTab(CanvasGroup cg)
@@ -190,5 +195,18 @@ public class UIManager : MonoBehaviour
         var UpgradeButtonText = upgradeButtons[index].gameObject.GetComponentInChildren<TextMeshProUGUI>();
         txt = baseText + " ($" + CurrencyManager.instance.moneyShortened(cost) + ")";
         UpgradeButtonText.text = txt;
+    }
+    public void backToMainMenu()
+    {
+        Time.timeScale = 1;
+        StartCoroutine(closeScreen());
+    }
+    IEnumerator closeScreen(){
+
+
+        Time.timeScale = 1;
+        fader.raycastTarget = true;
+        yield return fader.DOFade(1f, 0.5f).SetUpdate(true).WaitForCompletion();
+        SceneManager.LoadScene("Title Screen");
     }
 }

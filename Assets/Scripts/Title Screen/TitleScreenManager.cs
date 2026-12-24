@@ -13,6 +13,7 @@ public class TitleScreenManager : MonoBehaviour
     public RectTransform exit;
     public RectTransform newName;
     public TMP_InputField newNameField;
+    public Image fade;
 
 
     private void Start()
@@ -21,9 +22,10 @@ public class TitleScreenManager : MonoBehaviour
     }
     IEnumerator loadAnimation()
     {
-
+        yield return fade.DOFade(0f, 1f).WaitForCompletion();
         yield return title.DORotate(Vector3.zero, 2.1f, RotateMode.Fast).SetEase(Ease.OutBounce);
 
+        fade.raycastTarget = false;
         buttonAppear(start);
         buttonAppear(exit);
 
@@ -34,8 +36,9 @@ public class TitleScreenManager : MonoBehaviour
         buttonDisappear(start);
         buttonDisappear(exit);
 
-        if (checkNewPlayer()) { StartCoroutine(newPlayer()); }
+        if (checkNewPlayer()) { StartCoroutine(newPlayer()); return; }
         Debug.Log(PlayerPrefs.GetString("name"));
+        StartCoroutine(closeScreen());
     }
 
     void buttonDisappear(RectTransform button)
@@ -57,9 +60,16 @@ public class TitleScreenManager : MonoBehaviour
     {
         setNewPlayerName(newNameField);
         buttonDisappear(newName);
+        StartCoroutine(closeScreen());
     }
     void setNewPlayerName(TMP_InputField input){
         PlayerPrefs.SetString("name", input.text);
+    }
+    IEnumerator closeScreen()
+    {
+        yield return fade.DOFade(1f, 1f).WaitForCompletion();
+        yield return new WaitForSeconds(0.1f);
+        SceneManager.LoadScene("Game");
     }
     IEnumerator newPlayer()
     {
