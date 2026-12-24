@@ -4986,9 +4986,9 @@ MonoBehaviour:
   critParticle: {fileID: 3595607762396104744, guid: 47c5c4d95c0e1184d8eaa289068432ab, type: 3}
   nickname: 
   hasAbillity: 0
-  currencyIncrementStat: 1
+  currencyIncrementStat: 2
   cpsCritRate: 0
-  currencyPerSecondStat: 0
+  currencyPerSecondStat: 2
   abillityCooldownStat: 0
   collision: {fileID: 0}
   sr: {fileID: 0}

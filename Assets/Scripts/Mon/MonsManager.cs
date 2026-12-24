@@ -3,7 +3,6 @@ using UnityEngine;
 using DG.Tweening;
 using System.Linq;
 using Mono.Cecil.Cil;
-using UnityEditor.Experimental.GraphView;
 public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
@@ -58,16 +57,15 @@ public class MonsManager : MonoBehaviour
     public void buyMon(MonScriptable mon)
     {
         GameObject monObject = baseMon;
-        
+
         monObject.GetComponent<MonController>().monScriptable = mon;
 
         if(Mons.Count >= monLimit) { Debug.Log("india"); return; }
-        if (CurrencyManager.instance.ReduceMoney(mon.monCost)||UIManager.instance.freeMon)
+        if (CurrencyManager.instance.ReduceMoney(mon.monCost))
         {
             GameObject spawnedMon = Instantiate(monObject,Vector3.zero, Quaternion.identity);
             Mons.Add(spawnedMon.GetComponent<MonController>());
-
-            if (UIManager.instance.freeMon) { UIManager.instance.freeMon = false; foreach(ShopEntry entry in UIManager.instance.shopEntries) { entry.updateEntry(); } }
+ 
         }
     }
     public void extendMonLimit()
