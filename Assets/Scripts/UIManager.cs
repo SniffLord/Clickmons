@@ -35,6 +35,12 @@ public class UIManager : MonoBehaviour
     public CanvasGroup pauseMenu;
     public Image fader;
 
+    [Header("Shop")]
+    public List<ShopEntry> shopEntries;
+
+    [HideInInspector]
+    public bool freeMon;
+
     [SerializeField] private CanvasGroup activeTab;
     private TextMeshProUGUI[] TMPs;
     private bool IsPaused;
@@ -43,7 +49,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
-
+        freeMon = true;
         //TMPs = FindObjectsByType<TextMeshProUGUI>(FindObjectsSortMode.None);
         //foreach(TextMeshProUGUI tmp in TMPs)
         //{

@@ -6381,7 +6381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aaa5b2250e37aa418b1b84ff7d4a791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
-  money: 172380
+  money: 0
   moneyText: {fileID: 333989364}
   mp: 0
   shakeModifier: 1.2
@@ -13379,6 +13379,13 @@ MonoBehaviour:
   colors: []
   pauseMenu: {fileID: 1421819264}
   fader: {fileID: 1691110584}
+  shopEntries:
+  - {fileID: 1238989453}
+  - {fileID: 1262898557}
+  - {fileID: 1346171328}
+  - {fileID: 1722963321}
+  - {fileID: 304495622}
+  freeMon: 0
   activeTab: {fileID: 0}
 --- !u!4 &2001828879
 Transform:
