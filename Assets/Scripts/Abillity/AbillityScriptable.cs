@@ -13,7 +13,8 @@ public class AbillityScriptable : ScriptableObject
         CurrencyGain,
         CurrencyModify,
         CritRate,
-        CPSCrit
+        CPSCrit,
+        Starter
     }
 
     [SerializeField] private AbillityType abillityType;
@@ -91,6 +92,17 @@ public class AbillityScriptable : ScriptableObject
                     alreadyTriggered = true;
                 }
                 break;
+            case AbillityType.Starter:
+                if (alreadyTriggered){}
+                else
+                {
+                    Debug.Log("20giftedsubs");
+                    CurrencyManager.instance.AddMoney(2000);
+                    alreadyTriggered = true;
+                }
+                break;
+
+
         }
         if (hasTriggerSound) { SFXManager.instance.playSFX(1); }
         yield return new WaitForSeconds(0.1f);

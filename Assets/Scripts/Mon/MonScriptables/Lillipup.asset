@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a32abc113714a144b9ea99e1cb425bb, type: 3}
+  m_Name: Lillipup
+  m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
+  sprite: {fileID: 21300000, guid: 2ab6c2174b78d374a88fc498f8ff131a, type: 3}
+  abillity: {fileID: 11400000, guid: 420c2205099c9474d87fc5790cdcaa21, type: 2}
+  abillityCost: 100
+  monCost: 1
+  upgradables:
+  - type: 0
+    costBase: 5
+    costScale: 1.6
+    upgradeBase: 0
+    upgradeScale: 0
+  - type: 1
+    costBase: 10
+    costScale: 1.6
+    upgradeBase: 0
+    upgradeScale: 0
+  - type: 2
+    costBase: 100
+    costScale: 0
+    upgradeBase: 0
+    upgradeScale: 0
+  baseCurrencyIncrement: 1
+  baseCurrencyPerSecond: 0
+  baseAbillityCooldown: 0

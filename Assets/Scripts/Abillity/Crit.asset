@@ -18,7 +18,8 @@ MonoBehaviour:
   particle: {fileID: 1514560169562270061, guid: 148c7e4df18144a4b9884252101f4197, type: 3}
   isInstantlyTriggered: 0
   stopsAllTweens: 0
+  hasTriggerSound: 0
   currencyModifier: 0
-  baseCooldown: 3.4028235e+38
+  baseCooldown: 1
   minTimeLimit: 0
-  alreadyTriggered: 1
+  alreadyTriggered: 0

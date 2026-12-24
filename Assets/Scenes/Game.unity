@@ -6381,7 +6381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aaa5b2250e37aa418b1b84ff7d4a791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
-  money: 0
+  money: 123213
   moneyText: {fileID: 333989364}
   mp: 0
   shakeModifier: 1.2
@@ -6802,7 +6802,8 @@ MonoBehaviour:
   monLimit: 1
   monLimitCost: 500
   monLimitCostScale: 1.5
-  Mons: []
+  Mons:
+  - {fileID: 1333187141}
   baseMon: {fileID: 6222248691433299143, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
   cost: 0
 --- !u!4 &1086823444
@@ -8616,6 +8617,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1328884060}
   m_CullTransparentMesh: 1
+--- !u!114 &1333187141 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+  m_PrefabInstance: {fileID: 1624805216}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 293c1486723dda745ba1484f39d73cbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1344428953
 GameObject:
   m_ObjectHideFlags: 0
@@ -10334,6 +10346,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6d5a73a1b9b5c734d80055ecb63a5400, type: 2}
   - {fileID: 11400000, guid: 0c1e8ac6dc1b5d84ea292991c4ea94a4, type: 2}
   - {fileID: 11400000, guid: 31999c7d715d48246850551d29b4ede9, type: 2}
+  - {fileID: 11400000, guid: 25cbb565dba62a14f9061c78eb8bb779, type: 2}
   currencyManager: {fileID: 997742391}
   monsManager: {fileID: 1086823443}
   achievementManager: {fileID: 326605473}
@@ -11234,6 +11247,79 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1615213524}
   m_CullTransparentMesh: 1
+--- !u!1001 &1624805216
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: nickname
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: monScriptable
+      value: 
+      objectReference: {fileID: 11400000, guid: 25cbb565dba62a14f9061c78eb8bb779, type: 2}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: 'upgradeCounts.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6127491889840895082, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: 'upgradeCounts.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6222248691433299143, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_Name
+      value: Mon
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
 --- !u!1 &1632186663
 GameObject:
   m_ObjectHideFlags: 0
@@ -12441,6 +12527,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1462691722}
+        m_TargetAssemblyTypeName: SaveLoadManager, Assembly-CSharp
+        m_MethodName: Save
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 2001828878}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: backToMainMenu
@@ -14821,3 +14919,4 @@ SceneRoots:
   - {fileID: 1354169068}
   - {fileID: 1362601544}
   - {fileID: 485771550}
+  - {fileID: 1624805216}

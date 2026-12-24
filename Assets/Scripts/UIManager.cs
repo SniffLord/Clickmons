@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Unity.Mathematics;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using System.Threading;
 
 public class UIManager : MonoBehaviour
 {
@@ -142,6 +143,7 @@ public class UIManager : MonoBehaviour
 
             monAbillity.abillityScriptable = monUpgradeData.abillity;
             monAbillity.initialAbillityCooldown = monUpgradeData.abillity.baseCooldown;
+            if (monUpgradeData.abillity.isInstantlyTriggered) {monAbillity.initialAbillityCooldown = 0; }
         }
 
         AchievementManager.instance.checkAchievements(1);
