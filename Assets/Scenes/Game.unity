@@ -6381,7 +6381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aaa5b2250e37aa418b1b84ff7d4a791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyManager
-  money: 172380
+  money: 0
   moneyText: {fileID: 333989364}
   mp: 0
   shakeModifier: 1.2
@@ -10338,6 +10338,7 @@ MonoBehaviour:
   monsManager: {fileID: 1086823443}
   achievementManager: {fileID: 326605473}
   save:
+    monDiscount: 0
     money: 52435427002
     mons:
     - monIndex: 3

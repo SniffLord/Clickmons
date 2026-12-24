@@ -1,7 +1,9 @@
 using JetBrains.Annotations;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Windows;
 using File = System.IO.File;
@@ -20,6 +22,7 @@ using File = System.IO.File;
 }  
 
 [Serializable] public struct SaveData{
+    public bool monDiscount;
     public long money;
     public List<monSaveData> mons;
     public List<bool> achievements;
@@ -28,6 +31,8 @@ using File = System.IO.File;
 
 public class SaveLoadManager : MonoBehaviour
 {
+    public static SaveLoadManager instance;
+
     [Header("Databases")]
     public List<MonScriptable> mons;
 
@@ -38,6 +43,14 @@ public class SaveLoadManager : MonoBehaviour
 
     [Header("View")]
     public SaveData save;
+
+    private void Awake()
+    {
+        instance = this;
+    }
+    private void Start()
+    {
+    }
 
     [ContextMenu("Save")]
     public void Save()
@@ -72,11 +85,18 @@ public class SaveLoadManager : MonoBehaviour
         File.WriteAllText(SavePath(),JsonUtility.ToJson(saveData));
         save = saveData;
     }
-
     [ContextMenu("Load")]
     public void Load()
     {
-        string saveDataRaw = File.ReadAllText(SavePath());
+        StartCoroutine(LoadSave());
+    }
+    public IEnumerator LoadSave()
+    {
+        string saveDataRaw = string.Empty;
+
+        if (!File.Exists(SavePath())){ yield break; };
+
+        saveDataRaw = File.ReadAllText(SavePath());
 
         SaveData saveData = JsonUtility.FromJson<SaveData>(saveDataRaw);
         
@@ -103,6 +123,7 @@ public class SaveLoadManager : MonoBehaviour
         }
 
         save = saveData;
+        yield return null;
     }
 
     string SavePath(){

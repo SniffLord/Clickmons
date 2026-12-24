@@ -50,8 +50,7 @@ public class UIManager : MonoBehaviour
         //    tmp.font = fontAsset;
         //}
 
-        fader.DOFade(0f, 1f).SetUpdate(true);
-        fader.raycastTarget = false;
+        openCurtain();
     }
 
     public void openTab(CanvasGroup cg)
@@ -208,5 +207,16 @@ public class UIManager : MonoBehaviour
         fader.raycastTarget = true;
         yield return fader.DOFade(1f, 0.5f).SetUpdate(true).WaitForCompletion();
         SceneManager.LoadScene("Title Screen");
+    }
+    public void openCurtain()
+    {
+        StartCoroutine(curtainOpen());
+    }
+    IEnumerator curtainOpen()
+    {
+        yield return StartCoroutine(SaveLoadManager.instance.LoadSave());
+        yield return fader.DOFade(0f, 1f).SetUpdate(true).WaitForCompletion();
+        fader.raycastTarget = false;
+
     }
 }
