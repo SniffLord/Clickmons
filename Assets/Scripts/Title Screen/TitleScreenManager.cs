@@ -77,4 +77,6 @@ public class TitleScreenManager : MonoBehaviour
         buttonAppear(newName);
         yield return null;
     }
+    
+    public void Exit() { Application.Quit(); }
 }

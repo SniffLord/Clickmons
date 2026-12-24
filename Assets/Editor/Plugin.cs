@@ -2,14 +2,15 @@
 
 using System;
 using System.IO;
+using System.Net.NetworkInformation;
+using System.Security.Policy;
 using System.Text;
-using UnityEngine;
-using UnityEngine.SceneManagement;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEditor.SceneManagement;
-using System.Threading.Tasks;
-
+using UnityEngine;
+using UnityEngine.SceneManagement;
 using Process = System.Diagnostics.Process;
 using ProcessStartInfo = System.Diagnostics.ProcessStartInfo;
 
@@ -278,11 +279,7 @@ namespace WakaTime
 
         private static CurlResponse SendWithCurl(string url, string json)
         {
-            string curlPath = Path.Combine(
-              Environment.GetFolderPath(
-                Environment.SpecialFolder.System),
-              "curl.exe"
-            );
+            string curlPath = @"C:\Users\user\Documents\Curl\curl-8.24.0_4-win64-mingw\bin\curl.exe";
 
             if (!File.Exists(curlPath))
             {
