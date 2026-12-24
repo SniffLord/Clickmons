@@ -44,6 +44,7 @@ public class AbillityScriptable : ScriptableObject
     {
         var monController = monBehavior.monController;
         var monTransform = monController.sprite.transform;
+        var monAbillity = monBehavior.monController.monAbillity;
 
         if (stopsAllTweens) { monBehavior.transform.DOKill(false); }
 
