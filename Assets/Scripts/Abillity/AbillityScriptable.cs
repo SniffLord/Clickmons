@@ -68,21 +68,21 @@ public class AbillityScriptable : ScriptableObject
                 break;
 
             case AbillityType.CritRate:
-                if (alreadyTriggered)
+                if (monAbillity.isTriggered)
                 {
                     //Do nothing
                 }
                 else
                 {
                     MonsManager.instance.critRateBonus++;
-                    alreadyTriggered=true;
+                    monAbillity.isTriggered=true;
 
                     MonsManager.instance.boostCritRate();
                 }
 
                 break;
             case AbillityType.CPSCrit:
-                if (alreadyTriggered)
+                if (monAbillity.isTriggered)
                 {
                     //Update critRate every few seconds
                     monController.cpsCritRate = MonsManager.instance.globalCritRate;
@@ -90,16 +90,16 @@ public class AbillityScriptable : ScriptableObject
                 else
                 {
                     monController.cpsCritRate = MonsManager.instance.globalCritRate;
-                    alreadyTriggered = true;
+                    monAbillity.isTriggered = true;
                 }
                 break;
             case AbillityType.Starter:
-                if (alreadyTriggered){}
+                if (monAbillity.isTriggered) {}
                 else
                 {
                     Debug.Log("20giftedsubs");
-                    CurrencyManager.instance.AddMoney(2000);
-                    alreadyTriggered = true;
+                    CurrencyManager.instance.AddMoney(1000);
+                    monAbillity.isTriggered = true;
                 }
                 break;
 

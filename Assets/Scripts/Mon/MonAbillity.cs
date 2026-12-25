@@ -7,9 +7,11 @@ public class MonAbillity : MonoBehaviour
     public AbillityScriptable abillityScriptable;
     public bool isTicking=true;
     public float initialAbillityCooldown;
+    public bool isTriggered;
     [SerializeField] private float abillityCooldown;
 
     private MonBehavior monBehavior;
+    
 
     private void Start()
     {

@@ -105,6 +105,9 @@ public class MonsManager : MonoBehaviour
         monController.nickname = nickname;
         monController.monScriptable = mon;
         monController.hasAbillity = hasAbillity;
+
+        if (hasAbillity) { }
+
         monController.upgradeCounts = upgradeCounts;
         monController.currencyIncrementStat = currencyIncrementStat;
         monController.currencyPerSecondStat = currencyPerSecondStat;

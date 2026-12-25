@@ -20,6 +20,6 @@ MonoBehaviour:
   stopsAllTweens: 0
   hasTriggerSound: 0
   currencyModifier: 0
-  baseCooldown: 1
+  baseCooldown: 0
   minTimeLimit: 0
-  alreadyTriggered: 0
+  alreadyTriggered: 1

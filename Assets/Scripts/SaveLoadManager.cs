@@ -18,6 +18,7 @@ using File = System.IO.File;
     public long currencyIncrementStat;
     public long currencyPerSecondStat;
 
+    public bool hasTriggeredAbillity;
     public Vector2 position;
 }  
 
@@ -73,6 +74,7 @@ public class SaveLoadManager : MonoBehaviour
             monData.currencyIncrementStat = mon.currencyIncrementStat;
             monData.currencyPerSecondStat = mon.currencyPerSecondStat;
             monData.position = mon.transform.position;
+            monData.hasTriggeredAbillity = mon.monAbillity.isTriggered;
 
             saveData.mons.Add(monData);
         }
