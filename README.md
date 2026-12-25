@@ -11,3 +11,6 @@ I've been a Pokemon fan for alot of my life. I wanted to make a simple game that
 
 ## How to Play
 Download on itch.io. Unzip the file and play the .exe file
+
+##AI Use
+AI was only used to debug the Hackatime plugin when it was behaving not as intended.
