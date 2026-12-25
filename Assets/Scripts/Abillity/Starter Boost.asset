@@ -16,10 +16,10 @@ MonoBehaviour:
   abillityDesc: Gifts $1000 once.
   state: {fileID: 11400000, guid: c075bccf596ead64f98909a66179016a, type: 2}
   particle: {fileID: 1514560169562270061, guid: 148c7e4df18144a4b9884252101f4197, type: 3}
-  isInstantlyTriggered: 0
+  isInstantlyTriggered: 1
   stopsAllTweens: 0
   hasTriggerSound: 0
   currencyModifier: 0
-  baseCooldown: 0
+  baseCooldown: 3.4028235e+38
   minTimeLimit: 0
-  alreadyTriggered: 1
+  alreadyTriggered: 0
