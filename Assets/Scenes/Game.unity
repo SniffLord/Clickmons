@@ -11262,6 +11262,10 @@ PrefabInstance:
       propertyPath: abillityScriptable
       value: 
       objectReference: {fileID: 11400000, guid: 420c2205099c9474d87fc5790cdcaa21, type: 2}
+    - target: {fileID: 1779901798281168133, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 051b83630eece1043a4b6d170d05bbda, type: 3}
     - target: {fileID: 1830216513231646366, guid: 1eb5c02baa113344c816fc8d49bb98ca, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -11859,7 +11863,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1691110583
 RectTransform:
   m_ObjectHideFlags: 0

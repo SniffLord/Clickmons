@@ -10,23 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a32abc113714a144b9ea99e1cb425bb, type: 3}
-  m_Name: Sprigatito
+  m_Name: Soilbun
   m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
-  sprite: {fileID: 21300000, guid: ce2116eb77062b04091ec772cc0ae908, type: 3}
-  abillity: {fileID: 11400000, guid: 273df386805cc72459d46f8e49d2673a, type: 2}
-  abillityCost: 60
+  sprite: {fileID: 21300000, guid: 8a6bf14a3edffc3409370982e65941df, type: 3}
+  abillity: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
+  abillityCost: 85
   monCost: 1000
   upgradables:
   - type: 0
-    costBase: 8
-    costScale: 1.5
-    upgradeBase: 1
-    upgradeScale: 1
-  - type: 1
-    costBase: 18
-    costScale: 1.5
+    costBase: 10
+    costScale: 1.6
     upgradeBase: 0
-    upgradeScale: -1
+    upgradeScale: 0
+  - type: 1
+    costBase: 16
+    costScale: 1.4
+    upgradeBase: 0
+    upgradeScale: 0
+  - type: 2
+    costBase: 80
+    costScale: 0
+    upgradeBase: 0
+    upgradeScale: 0
   baseCurrencyIncrement: 1
   baseCurrencyPerSecond: 0
   baseAbillityCooldown: 0

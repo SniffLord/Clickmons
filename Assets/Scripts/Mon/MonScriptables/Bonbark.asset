@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a32abc113714a144b9ea99e1cb425bb, type: 3}
-  m_Name: Lillipup
+  m_Name: Bonbark
   m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
-  sprite: {fileID: 21300000, guid: 2ab6c2174b78d374a88fc498f8ff131a, type: 3}
+  sprite: {fileID: 21300000, guid: 051b83630eece1043a4b6d170d05bbda, type: 3}
   abillity: {fileID: 11400000, guid: 420c2205099c9474d87fc5790cdcaa21, type: 2}
   abillityCost: 100
   monCost: 1

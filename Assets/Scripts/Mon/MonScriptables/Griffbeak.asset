@@ -10,28 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a32abc113714a144b9ea99e1cb425bb, type: 3}
-  m_Name: Froakie
+  m_Name: Griffbeak
   m_EditorClassIdentifier: Assembly-CSharp::MonScriptable
-  sprite: {fileID: 21300000, guid: dad6fe7551246744babef0332cfdf9de, type: 3}
-  abillity: {fileID: 11400000, guid: ac71ff6d266723a4d95af552d0c739be, type: 2}
-  abillityCost: 85
+  sprite: {fileID: 21300000, guid: 36ad5114fac47d747a22d319d3a8511e, type: 3}
+  abillity: {fileID: 11400000, guid: 273df386805cc72459d46f8e49d2673a, type: 2}
+  abillityCost: 60
   monCost: 1000
   upgradables:
   - type: 0
-    costBase: 10
-    costScale: 1.6
-    upgradeBase: 0
-    upgradeScale: 0
+    costBase: 8
+    costScale: 1.5
+    upgradeBase: 1
+    upgradeScale: 1
   - type: 1
-    costBase: 16
-    costScale: 1.4
+    costBase: 18
+    costScale: 1.5
     upgradeBase: 0
-    upgradeScale: 0
-  - type: 2
-    costBase: 80
-    costScale: 0
-    upgradeBase: 0
-    upgradeScale: 0
+    upgradeScale: -1
   baseCurrencyIncrement: 1
   baseCurrencyPerSecond: 0
   baseAbillityCooldown: 0
