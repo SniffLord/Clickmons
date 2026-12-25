@@ -107,7 +107,7 @@ public class SaveLoadManager : MonoBehaviour
 
         //Load achievements data
         for (int i = 0; i<saveData.achievements.Count;i++){
-            achievementManager.achievementEntries[i].unlock();
+            if (saveData.achievements[i]) { achievementManager.achievementEntries[i].unlock(); }
         }
 
         ////Load monsManager data

@@ -3,6 +3,8 @@ using UnityEngine;
 using DG.Tweening;
 using System.Linq;
 using Mono.Cecil.Cil;
+using System.Linq.Expressions;
+using Unity.VisualScripting.Antlr3.Runtime.Tree;
 public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
@@ -106,7 +108,7 @@ public class MonsManager : MonoBehaviour
         monController.monScriptable = mon;
         monController.hasAbillity = hasAbillity;
 
-        if (hasAbillity) { }
+        if (hasAbillity) { monAbillity.isTriggered = true; }
 
         monController.upgradeCounts = upgradeCounts;
         monController.currencyIncrementStat = currencyIncrementStat;
