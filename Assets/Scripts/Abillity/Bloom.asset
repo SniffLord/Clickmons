@@ -17,8 +17,10 @@ MonoBehaviour:
     current money. '
   state: {fileID: 11400000, guid: c075bccf596ead64f98909a66179016a, type: 2}
   particle: {fileID: 3595607762396104744, guid: 586158f8695fc0946b05682d8462e6b7, type: 3}
-  isInstantlyTriggered: 1
+  isInstantlyTriggered: 0
   stopsAllTweens: 1
+  hasTriggerSound: 0
   currencyModifier: 0
   baseCooldown: 11
   minTimeLimit: 3
+  alreadyTriggered: 0

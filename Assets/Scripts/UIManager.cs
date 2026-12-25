@@ -144,9 +144,11 @@ public class UIManager : MonoBehaviour
             monAbillity.abillityScriptable = monUpgradeData.abillity;
             monAbillity.initialAbillityCooldown = monUpgradeData.abillity.baseCooldown;
             if (monUpgradeData.abillity.isInstantlyTriggered) {monAbillity.initialAbillityCooldown = 0; }
+
+            AchievementManager.instance.checkAchievements(1);
         }
 
-        AchievementManager.instance.checkAchievements(1);
+
         updateMonData();
     }
     public void upgradeCurrencyIncrement()
@@ -216,7 +218,6 @@ public class UIManager : MonoBehaviour
     }
     IEnumerator curtainOpen()
     {
-        yield return StartCoroutine(SaveLoadManager.instance.LoadSave());
         yield return fader.DOFade(0f, 1f).SetUpdate(true).WaitForCompletion();
         fader.raycastTarget = false;
 

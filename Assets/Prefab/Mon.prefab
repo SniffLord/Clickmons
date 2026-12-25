@@ -4977,14 +4977,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 293c1486723dda745ba1484f39d73cbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monScriptable: {fileID: 11400000, guid: 6c09d4d4dcc7ea04daadb829992b7ce6, type: 2}
+  monScriptable: {fileID: 11400000, guid: 0c1e8ac6dc1b5d84ea292991c4ea94a4, type: 2}
   clickCooldown: 0
   initialClickCooldown: 0.001
   root: {fileID: 0}
   sprite: {fileID: 0}
   particle: {fileID: 4275173406049099465}
   critParticle: {fileID: 3595607762396104744, guid: 47c5c4d95c0e1184d8eaa289068432ab, type: 3}
-  nickname: ar
+  nickname: 
   hasAbillity: 0
   currencyIncrementStat: 1
   cpsCritRate: 0
@@ -5021,9 +5021,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6071f79a89a47a0479dc21194f4b6f1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonAbillity
-  abillityScriptable: {fileID: 11400000, guid: 5f886d9f63a5c9d4bae22adb82ba77e6, type: 2}
+  abillityScriptable: {fileID: 11400000, guid: 273df386805cc72459d46f8e49d2673a, type: 2}
   isTicking: 1
   initialAbillityCooldown: 3
+  isTriggered: 0
   abillityCooldown: 0
 --- !u!61 &6278910794112680711
 BoxCollider2D:

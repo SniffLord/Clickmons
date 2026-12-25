@@ -121,5 +121,6 @@ public class MonsManager : MonoBehaviour
         GameObject spawnedMon = Instantiate(monObject, pos, Quaternion.identity);
         Mons.Add(spawnedMon.GetComponent<MonController>());
 
+
     }
 }
