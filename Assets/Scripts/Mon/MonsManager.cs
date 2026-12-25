@@ -33,6 +33,8 @@ public class MonsManager : MonoBehaviour
         instance = this;
         globalCritRate = baseCritRate;
 
+        baseMon.GetComponent<MonController>().nickname = string.Empty;
+
         //Fill with existing mons
         initializeMonsList();
        

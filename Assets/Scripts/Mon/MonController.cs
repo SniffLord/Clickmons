@@ -55,6 +55,8 @@ public class MonController : MonoBehaviour, IClickable, IPointerClickHandler
 
         if (nickname == string.Empty) { nickname = monScriptable.name; }
 
+        
+
 
     }
 

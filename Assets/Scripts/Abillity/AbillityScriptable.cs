@@ -109,6 +109,9 @@ public class AbillityScriptable : ScriptableObject
         yield return new WaitForSeconds(0.1f);
         yield return monTransform.DOLocalMove(Vector3.zero, 1f);
         yield return monTransform.DOScale(1f, 1f);
+
+        monAbillity.initialAbillityCooldown = baseCooldown;
+
         monBehavior.Change(monBehavior.initialState);
         
     }

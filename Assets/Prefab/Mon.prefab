@@ -5024,7 +5024,7 @@ MonoBehaviour:
   abillityScriptable: {fileID: 11400000, guid: 273df386805cc72459d46f8e49d2673a, type: 2}
   isTicking: 1
   initialAbillityCooldown: 3
-  isTriggered: 1
+  isTriggered: 0
   abillityCooldown: 0
 --- !u!61 &6278910794112680711
 BoxCollider2D:
