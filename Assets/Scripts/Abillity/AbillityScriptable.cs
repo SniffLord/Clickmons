@@ -74,6 +74,7 @@ public class AbillityScriptable : ScriptableObject
                 }
                 else
                 {
+                    Debug.Log("did");
                     MonsManager.instance.critRateBonus++;
                     monAbillity.isTriggered=true;
 
@@ -94,12 +95,12 @@ public class AbillityScriptable : ScriptableObject
                 }
                 break;
             case AbillityType.Starter:
-                if (monAbillity.isTriggered) {}
+                if (alreadyTriggered) {}
                 else
                 {
                     Debug.Log("20giftedsubs");
                     CurrencyManager.instance.AddMoney(1000);
-                    monAbillity.isTriggered = true;
+                    alreadyTriggered = true;
                 }
                 break;
 

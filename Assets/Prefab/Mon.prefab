@@ -4977,7 +4977,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 293c1486723dda745ba1484f39d73cbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monScriptable: {fileID: 11400000, guid: 6d5a73a1b9b5c734d80055ecb63a5400, type: 2}
+  monScriptable: {fileID: 11400000, guid: 0c1e8ac6dc1b5d84ea292991c4ea94a4, type: 2}
   clickCooldown: 0
   initialClickCooldown: 0.001
   root: {fileID: 0}
@@ -4985,14 +4985,14 @@ MonoBehaviour:
   particle: {fileID: 4275173406049099465}
   critParticle: {fileID: 3595607762396104744, guid: 47c5c4d95c0e1184d8eaa289068432ab, type: 3}
   nickname: 
-  hasAbillity: 0
+  hasAbillity: 1
   currencyIncrementStat: 1
   cpsCritRate: 0
   currencyPerSecondStat: 0
   abillityCooldownStat: 0
   collision: {fileID: 0}
   sr: {fileID: 0}
-  monAbillity: {fileID: 0}
+  monAbillity: {fileID: 338668512962837295}
   upgradeCounts: 0000000000000000
 --- !u!114 &1883307215124531499
 MonoBehaviour:
@@ -5024,7 +5024,7 @@ MonoBehaviour:
   abillityScriptable: {fileID: 11400000, guid: 273df386805cc72459d46f8e49d2673a, type: 2}
   isTicking: 1
   initialAbillityCooldown: 3
-  isTriggered: 0
+  isTriggered: 1
   abillityCooldown: 0
 --- !u!61 &6278910794112680711
 BoxCollider2D:

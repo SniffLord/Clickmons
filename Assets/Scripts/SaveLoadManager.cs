@@ -28,6 +28,7 @@ using File = System.IO.File;
     public List<monSaveData> mons;
     public List<bool> achievements;
     public int monSlots;
+    public float globalCrit;
 }
 
 public class SaveLoadManager : MonoBehaviour
@@ -62,6 +63,7 @@ public class SaveLoadManager : MonoBehaviour
         saveData.mons = new List<monSaveData>();
         saveData.achievements = new List<bool>();
         saveData.monSlots = monsManager.monLimit;
+        saveData.globalCrit = monsManager.globalCritRate;
         
         //Convert monController to monData
         foreach(MonController mon in monsManager.Mons){
@@ -74,7 +76,6 @@ public class SaveLoadManager : MonoBehaviour
             monData.currencyIncrementStat = mon.currencyIncrementStat;
             monData.currencyPerSecondStat = mon.currencyPerSecondStat;
             monData.position = mon.transform.position;
-            monData.hasTriggeredAbillity = mon.monAbillity.isTriggered;
 
             saveData.mons.Add(monData);
         }
@@ -113,6 +114,7 @@ public class SaveLoadManager : MonoBehaviour
         ////Load monsManager data
         //Mon Slots
         monsManager.monLimit = saveData.monSlots;
+        monsManager.globalCritRate = saveData.globalCrit;
 
         //Mon Objects (kill everyone and recreate exact clones of them)
         foreach(MonController mon in monsManager.Mons) { Destroy(mon.gameObject);}
@@ -128,7 +130,7 @@ public class SaveLoadManager : MonoBehaviour
         yield return null;
     }
 
-    string SavePath(){
+    public string SavePath(){
         string path = Application.dataPath + "/save.file";
         return path;
     }

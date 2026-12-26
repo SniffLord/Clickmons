@@ -1,10 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using DG.Tweening;
-using System.Linq;
-using Mono.Cecil.Cil;
-using System.Linq.Expressions;
-using Unity.VisualScripting.Antlr3.Runtime.Tree;
 public class MonsManager : MonoBehaviour
 {
     public static MonsManager instance;
@@ -33,7 +28,7 @@ public class MonsManager : MonoBehaviour
         instance = this;
         globalCritRate = baseCritRate;
 
-        baseMon.GetComponent<MonController>().nickname = string.Empty;
+        resetBaseMon();
 
         //Fill with existing mons
         initializeMonsList();
@@ -60,6 +55,7 @@ public class MonsManager : MonoBehaviour
     }
     public void buyMon(MonScriptable mon)
     {
+        resetBaseMon();
         GameObject monObject = baseMon;
 
         monObject.GetComponent<MonController>().monScriptable = mon;
@@ -102,6 +98,8 @@ public class MonsManager : MonoBehaviour
         AchievementManager.instance.checkAchievements(critStreak,1);
     }
     public void loadMon(MonScriptable mon,string nickname, List<int> upgradeCounts, long currencyIncrementStat, long currencyPerSecondStat,bool hasAbillity,Vector2 pos){
+        resetBaseMon();
+
         GameObject monObject = baseMon;
         MonController monController = monObject.GetComponent<MonController>();
         MonAbillity monAbillity = monObject.GetComponent<MonAbillity>();
@@ -123,6 +121,15 @@ public class MonsManager : MonoBehaviour
         GameObject spawnedMon = Instantiate(monObject, pos, Quaternion.identity);
         Mons.Add(spawnedMon.GetComponent<MonController>());
 
+        resetBaseMon();
+    }
 
+    void resetBaseMon()
+    {
+        MonController mc = baseMon.GetComponent<MonController>();
+
+        mc.nickname = string.Empty;
+        mc.monAbillity.isTriggered = false;
+        mc.hasAbillity = false;
     }
 }

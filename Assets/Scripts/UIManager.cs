@@ -7,6 +7,7 @@ using Unity.Mathematics;
 using System.Collections;
 using UnityEngine.SceneManagement;
 using System.Threading;
+using System.IO;
 
 public class UIManager : MonoBehaviour
 {
@@ -37,6 +38,7 @@ public class UIManager : MonoBehaviour
     public Image fader;
 
     [SerializeField] private CanvasGroup activeTab;
+    public TextMeshProUGUI LoadSaveReminder;
     private TextMeshProUGUI[] TMPs;
     private bool IsPaused;
 
@@ -221,5 +223,10 @@ public class UIManager : MonoBehaviour
         yield return fader.DOFade(0f, 1f).SetUpdate(true).WaitForCompletion();
         fader.raycastTarget = false;
 
+        if (File.Exists(SaveLoadManager.instance.SavePath())){
+            yield return LoadSaveReminder.transform.DOScaleX(1f, 1f);
+            yield return new WaitForSeconds(5f);
+            yield return LoadSaveReminder.transform.DOScaleX(0f, 1f);
+        }
     }
 }
