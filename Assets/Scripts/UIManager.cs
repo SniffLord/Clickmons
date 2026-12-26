@@ -147,7 +147,7 @@ public class UIManager : MonoBehaviour
             monAbillity.initialAbillityCooldown = monUpgradeData.abillity.baseCooldown;
             if (monUpgradeData.abillity.isInstantlyTriggered) {monAbillity.initialAbillityCooldown = 0; }
 
-            AchievementManager.instance.checkAchievements(1);
+            AchievementManager.instance.checkAchievements(1,0);
         }
 
 

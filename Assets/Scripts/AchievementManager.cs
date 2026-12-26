@@ -24,7 +24,7 @@ public class AchievementManager : MonoBehaviour
 
                     break;
                 case AchievementEntry.AchievementType.unlockAbillity:       
-                    if (check == 1) { ae.unlock(); }
+                    if (check == 1&&origin==0) { ae.unlock(); }
 
                     break;
                 case AchievementEntry.AchievementType.critStreak:
