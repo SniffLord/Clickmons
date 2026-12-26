@@ -18,3 +18,11 @@ Download on itch.io. Unzip the 'Clickmon.zip' file and play the .exe file
 
 ## AI Use
 AI was only used to debug the Hackatime plugin when it was behaving not as intended.
+
+## Screenshots
+#### Title Screen
+<img width="960" height="719" alt="image" src="https://github.com/user-attachments/assets/225a743f-ae71-4bb2-b6b4-8f93d01601e2" />
+
+#### Upgrade Screen
+<img width="962" height="716" alt="image" src="https://github.com/user-attachments/assets/ddbaa806-f640-4bc3-bdff-49456d9f9146" />
+
