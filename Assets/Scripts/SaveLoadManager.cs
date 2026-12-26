@@ -131,7 +131,7 @@ public class SaveLoadManager : MonoBehaviour
     }
 
     public string SavePath(){
-        string path = Application.dataPath + "/save.file";
+        string path = Application.persistentDataPath + "/save.file";
         return path;
     }
 
