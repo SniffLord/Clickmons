@@ -1,5 +1,5 @@
 # Clickmons
-Click 'em, Collect 'em. A simple clicker game where you click on your mons to gain money. Use that money to level them up, buy more mons, level them up again, and so forth. All in the name of money.
+Click 'em, Collect 'em. A simple clicker game where you click on your mons to gain money. Use that money to level them up, buy more mons, level them up again, and so forth. All in the name of bigger money number.
 
 ## Why I Made It
 I've been a Pokemon fan for alot of my life. I wanted to make a simple game that contains collectible monsters. The easiest genre I could've thought of was a clicker game, thus Clickmons was created. Although the original concept was more ambitious with more features, to avoid feature creep I released the game as is. On the development side, this whole project was made to make me more familiar with working in Unity again.
